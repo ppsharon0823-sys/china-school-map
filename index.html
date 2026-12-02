@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国高校选校地图（含港澳台）· 中国籍学生升学路径</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --c1:#3b82f6; --c2:#10b981; --c3:#f97316; --cA:#a78bfa; --cB:#06b6d4;
+  --cHK:#ef4444; --cMO:#ec4899; --cTW:#94a3b8;
+  --u985:#3b82f6; --u211:#14b8a6;
+  --bg:#0c121c; --card:#151f2e; --card2:#1c2939; --ink:#e7edf5; --sub:#98a6bb; --line:#263548;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+nav{position:sticky;top:0;z-index:1000;background:#0a1626;color:#fff;padding:16px 22px;display:flex;flex-direction:column;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;border-bottom:1px solid var(--line);text-align:center}
+nav h1{font-size:19px;font-weight:700;text-align:center}
+nav .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav .tag{font-size:12px;color:#bcd0f5;border:1px solid #33507f;border-radius:999px;padding:2px 10px}
+.sec-label{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:10px;letter-spacing:.02em}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 22px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.intro h2{font-size:15px;margin-bottom:10px;color:var(--ink)}
+.path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.path{border:1px solid var(--line);border-left:4px solid var(--c1);border-radius:12px;padding:12px 14px;background:var(--card2)}
+.path b{display:block;font-size:13.5px;margin-bottom:4px;color:var(--ink)}
+.path span{font-size:12.5px;color:var(--sub)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.toolbar{display:flex;flex-direction:column;gap:12px}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.group-label{flex:0 0 auto;min-width:150px;font-size:12px;color:var(--sub);font-weight:600}
+@media(max-width:1000px){.group-label{min-width:100%}}
+.filter{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--sub);display:inline-flex;align-items:center;gap:7px}
+.filter .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.filter.active{border-color:#3d5a82;color:#fff;font-weight:600;background:var(--card2)}
+.filter.off{opacity:.35}
+.layout{display:grid;grid-template-columns:380px 1fr;gap:16px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+#map{height:640px;border-radius:16px;border:1px solid var(--line)}
+.list{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;padding-right:4px}
+.list::-webkit-scrollbar{width:8px}
+.list::-webkit-scrollbar-thumb{background:#2b3b52;border-radius:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;transition:.15s}
+.item:hover{border-color:#41608c;box-shadow:0 4px 14px rgba(59,130,246,.15)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item .name{font-size:14px;font-weight:700;color:var(--ink)}
+.item .cat{font-size:11px;border-radius:6px;padding:2px 8px;color:#fff;white-space:nowrap}
+.item .meta{font-size:12.5px;color:var(--sub);margin-top:5px}
+.item .meta b{color:var(--ink);font-weight:500}
+.item .city{font-size:12px;color:var(--sub)}
+.tier{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;margin-left:6px;background:#263548;color:#c3cfdf}
+.tier.t985{background:#1e2a52;color:#c7d2fe}
+.tier.t211{background:#13383a;color:#99f6e4}
+.tier.tnone{background:#263548;color:#94a3b8}
+.tier.tsfe{background:#3a2c12;color:#fcd34d}
+.pop{font-size:12.5px;width:320px;max-width:82vw;background:var(--card);border:1px solid #33465f;border-radius:14px;padding:16px 18px;color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.pop h3{font-size:15px;margin-bottom:8px;color:#fff;line-height:1.45}
+.pop .row{margin-top:7px;display:flex;gap:10px;line-height:1.6}
+.pop .row b{flex:0 0 78px;color:var(--sub);font-weight:600}
+.pop a{color:#60a5fa;text-decoration:none;word-break:break-all}
+.foot{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:12.5px;color:var(--sub)}
+.foot h3{font-size:13.5px;color:var(--ink);margin-bottom:8px}
+.foot ul{padding-left:18px}
+.foot li{margin:5px 0}
+.foot a{color:#60a5fa;text-decoration:none}
+.path{cursor:pointer;transition:.15s}
+.path.sel{outline:2px solid var(--c1);background:var(--card2)}
+.filter.disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+.warn{background:#2a1c10;border:1px solid #9a5b1f;border-radius:12px;padding:10px 14px;font-size:12.5px;color:#fbbf24;margin-top:10px}
+.count{font-size:12px;color:var(--sub);margin-left:auto}
+.amap-marker-dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>中国高校选校地图（含港澳台）</h1>
+  <div class="tags">
+    <span class="tag">面向中国籍学生 · 升学路径梳理</span>
+    <span class="tag">数据截至 2026-12，以各校当年招生章程为准</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- 身份选项卡 -->
+  <div class="intro">
+    <div class="sec-label">身份选项卡</div>
+    <div class="path-grid">
+      <div class="path" data-id="gaokao" style="border-left-color:var(--c1)">
+        <b>① 内地户籍 · 参加高考</b>
+        <span>可报独立法人合作大学、计划内合作专业及 985/211/特色双非等统招/综评，均须有高考成绩；也可走香港、澳门高校高考生通道。点击后仅亮起可报考的分类。</span>
+      </div>
+      <div class="path" data-id="intl" style="border-left-color:var(--c3)">
+        <b>② 内地户籍 · 读国际课程（IB/A-Level/AP）、不参加高考</b>
+        <span>统招/综评一般要求高考成绩；通常只能选计划外合作本科（仅外方文凭），或直接海外直申；部分港校、澳科大另设国际课程/非联招通道。</span>
+      </div>
+      <div class="path" data-id="hmt" style="border-left-color:var(--cB)">
+        <b>③ 港澳台身份 / 华侨</b>
+        <span>可参加普通高校联合招收华侨港澳台学生（全国联招）；持港澳/台证件报考；华侨须满足居留年限要求。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 院校选项卡（身份联动筛选） -->
+  <div class="panel">
+    <div class="sec-label" style="margin-bottom:10px">院校选项卡</div>
+    <div class="toolbar" id="toolbar"></div>
+  </div>
+
+  <div class="layout">
+    <div class="list" id="list"></div>
+    <div id="map"></div>
+  </div>
+
+  <div class="foot">
+    <h3>官方核验入口与风险提示</h3>
+    <ul>
+      <li>中外合作办学机构/项目备案查询：教育部中外合作办学监管工作信息平台 <a href="https://www.crs.jsj.edu.cn" target="_blank">www.crs.jsj.edu.cn</a>（报名前务必核对机构/专业是否在备案名单内）。</li>
+      <li>境外学历学位认证：教育部留学服务中心 <a href="https://zwfw.cscse.edu.cn/" target="_blank">zwfw.cscse.edu.cn</a>；计划外单证项目、4+0 无境外学习事实者，认证口径与“国（境）外学历学位认证”不同，考公、进国企、落户、留学人员待遇可能受限。</li>
+      <li>港澳台侨联招简章：国务院港澳办 <a href="https://www.hmo.gov.cn" target="_blank">www.hmo.gov.cn</a>；港澳高校内地招生指南：阳光高考 <a href="https://gaokao.chsi.com.cn/gkzt/gagx2026" target="_blank">gaokao.chsi.com.cn</a>。</li>
+      <li>第二类、第三类在本图中为代表性举例，并非穷尽名单；完整计划内机构与项目请以上述监管平台及各省招生计划为准。</li>
+      <li>“985 / 211 / 双一流”为中方母体高校头衔；合作外方（境外/港澳台）院校不套用内地头衔。“强势专业”为该校或合作项目的代表性方向，每年招生专业以学校本科招生网公布为准。地图点位为城市/校区级示意坐标。</li>
+      <li>985 共 39 所、纯 211（非 985）共 77 所，合计 116 所，按通行工程口径列入；国防科大、海军/空军军医大学为军事院校，中央音乐学院为艺术类，北京体育大学为体育类，招生批次、体检政审与专业校考要求特殊，报考前须核对本省招生计划。</li>
+      <li>“特色双非 · 新型研究型与地方强校”组不含传统 985/211，含南科大、上科大、浙工大、南邮、宁大等新晋双一流及头部地方强校；新型研究型大学多为小而精、大类招生、后期自主选专业，招生方式（综评/统招）与招生省份逐年调整，以当年简章为准。</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+/* 高德安全密钥（须在 loader 之前配置） */
+window._AMapSecurityConfig = {
+  securityJsCode: "4f8fdfa5df5ebcc5a56a613d7714fcc2"
+};
+</script>
+<script src="https://webapi.amap.com/loader.js"></script>
+<script>
+/* ===================== 数据 ===================== */
+/* cat: c1 独立法人合作大学 | c2 计划内合作专业(双文凭) | c3 计划外合作项目(仅外方文凭)
+   lh 港澳台侨联招 | hk 香港高校 | mo 澳门高校 | tw 台湾
+   tier: 中方母体层次 t985 / t211 / tnone；strong: 强势/代表性专业 */
+const CATS = {
+  u985:{label:"985 院校", hex:"#1d4ed8"},
+  u211:{label:"211 院校", hex:"#0d9488"},
+  sfe:{label:"特色双非", hex:"#b45309"},
+  c1:{label:"中外合作大学（统招·双文凭）", hex:"#2563eb"},
+  c2:{label:"中外合作专业（计划内·双文凭）", hex:"#059669"},
+  c3:{label:"中外合作本科（仅外方文凭）", hex:"#ea580c"},
+  lh:{label:"港澳台侨联招（政策通道）", hex:"#0891b2"},
+  hk:{label:"香港特区院校", hex:"#dc2626"},
+  mo:{label:"澳门特区院校", hex:"#db2777"},
+  tw:{label:"台湾地区院校", hex:"#64748b"}
+};
+
+/* 标签三行分组：第一行须高考 / 第二行申请制 / 第三行港澳台特区 */
+const GROUPS = [
+  {title:"需要高考录取", keys:["u985","u211","sfe","c1","c2"]},
+  {title:"申请制入学 · 不强制高考", keys:["c3"]},
+  {title:"港澳台特区院校", keys:["lh","hk","mo","tw"]}
+];
+
+const TIER = {
+  t985:{cls:"t985", text:"985 · 211 · 双一流"},
+  t211:{cls:"t211", text:"211 · 双一流"},
+  tsfe:{cls:"tsfe", text:"特色双非 / 新型研究型"},
+  tnone:{cls:"tnone", text:"双非（非985/211）"}
+};
+
+const DATA = [
+/* ---- 第一类：独立法人 S11 ---- */
+{cat:"c1", tier:"tnone", name:"宁波诺丁汉大学", city:"浙江 · 宁波", lat:29.813, lng:121.558,
+ partner:"英国诺丁汉大学（中方母体：浙江万里学院）",
+ intake:"高考统招（本科批/提前批，以当年章程为准）",
+ diploma:"中方毕业证书+学士学位；诺丁汉大学学士学位",
+ strong:"国际商务、金融与会计、计算机科学、材料化学、英语研究",
+ note:"母体浙江万里学院为民办双非；全程英文教学，含海外交换/学习机会。", url:"https://www.nottingham.edu.cn"},
+{cat:"c1", tier:"t985", name:"西交利物浦大学", city:"江苏 · 苏州", lat:31.299, lng:120.730,
+ partner:"英国利物浦大学（中方母体：西安交通大学）",
+ intake:"高考统招",
+ diploma:"中方毕业证书+学士学位；利物浦大学学士学位",
+ strong:"计算机科学与技术、电子信息工程、建筑学、金融学、数学与应用数学",
+ note:"母体西安交大 985/211/双一流；专业覆盖理工、经管、建筑、人文等。", url:"https://www.xjtlu.edu.cn"},
+{cat:"c1", tier:"tnone", name:"温州肯恩大学", city:"浙江 · 温州", lat:27.950, lng:120.699,
+ partner:"美国肯恩大学（中方母体：温州大学）",
+ intake:"高考统招",
+ diploma:"中方毕业证书+学士学位；肯恩大学学士学位",
+ strong:"心理学、金融学、计算机科学与技术、建筑学、英语",
+ note:"母体温州大学为双非；美式通识教育，全英文授课。", url:"https://www.wku.edu.cn"},
+{cat:"c1", tier:"tnone", name:"广东以色列理工学院", city:"广东 · 汕头", lat:23.350, lng:116.682,
+ partner:"以色列理工学院（中方母体：汕头大学）",
+ intake:"高考统招",
+ diploma:"中方毕业证书+学士学位；以色列理工学士学位",
+ strong:"材料科学与工程、化学工程与工艺、生物技术、机械工程",
+ note:"母体汕头大学为双非；理工类为主，与以色列理工同标准培养。", url:"https://www.gtiit.edu.cn"},
+{cat:"c1", tier:"t985", name:"深圳北理莫斯科大学", city:"广东 · 深圳", lat:22.573, lng:113.958,
+ partner:"俄罗斯莫斯科罗蒙诺索夫大学（中方母体：北京理工大学）",
+ intake:"高考成绩 + 学校综合评价（校测/面试）",
+ diploma:"中方毕业证书+学士学位；莫斯科大学学士学位",
+ strong:"材料科学与工程、数学与应用数学、经济学、俄语、电子信息",
+ note:"母体北理工 985/211/双一流；中俄英三语环境，需参加校测。", url:"https://www.smbu.edu.cn"},
+{cat:"c1", tier:"t985", name:"北师港浸大（UIC）", city:"广东 · 珠海", lat:22.356, lng:113.537,
+ partner:"香港浸会大学（中方母体：北京师范大学）",
+ intake:"高考统招为主，部分省份/批次综合评价",
+ diploma:"中方毕业证书+学士学位；香港浸会大学学士学位",
+ strong:"传播学、金融学、计算机科学与技术、统计学、环境科学",
+ note:"母体北师大 985/211/双一流；原北师-港浸会联合国际学院。", url:"https://www.uic.edu.cn"},
+{cat:"c1", tier:"t985", name:"上海纽约大学", city:"上海", lat:31.223, lng:121.459,
+ partner:"美国纽约大学（中方母体：华东师范大学）",
+ intake:"高考成绩 + “校园日活动”综合评价（非单一高考录取）",
+ diploma:"纽约大学学士学位；上纽大毕业证书+学士学位",
+ strong:"计算机科学与技术、数据科学与工程、商学、神经科学、工程学",
+ note:"母体华东师大 985/211/双一流；入学不分专业，须赴 NYU 全球体系学习 1–2 学期。", url:"https://shanghai.nyu.edu/cn"},
+{cat:"c1", tier:"t985", name:"昆山杜克大学", city:"江苏 · 昆山", lat:31.387, lng:120.956,
+ partner:"美国杜克大学（中方母体：武汉大学）",
+ intake:"综合评价：高考 60% + 自主综合评估 40%（材料/AI 面试/校园日）",
+ diploma:"杜克大学学士学位；昆杜毕业证书+学士学位",
+ strong:"材料科学与工程、化学/物理/生物、全球健康、经济学、数据科学",
+ note:"母体武大 985/211/双一流；入围后高考须达所在省份特殊类型招生控制线。", url:"https://dukekunshan.edu.cn"},
+{cat:"c1", tier:"tnone", name:"香港中文大学（深圳）", city:"广东 · 深圳", lat:22.571, lng:114.053,
+ partner:"香港中文大学（中方母体：深圳大学）",
+ intake:"提前批统招 + 多省综合评价（高考60%+校测30%+学考10%）",
+ diploma:"港中深毕业证书+学士学位；香港中文大学学士学位",
+ strong:"金融学、计算机科学与技术、数据科学与大数据技术、电子信息、生物科学",
+ note:"母体深圳大学为双非；综评面向指定省市，另有保送、艺术类通道。", url:"https://admissions.cuhk.edu.cn"},
+{cat:"c1", tier:"tnone", name:"香港科技大学（广州）", city:"广东 · 广州南沙", lat:22.788, lng:113.586,
+ partner:"香港科技大学（中方母体：广州大学）",
+ intake:"纳入各省统一高考招生录取",
+ diploma:"港科广毕业证书+学士学位；香港科技大学学士学位",
+ strong:"人工智能、数据科学与大数据技术、智能制造工程",
+ note:"母体广州大学为双非；融合学科架构（枢纽/学域），2023 年起招本科。", url:"https://ugadmissions.hkust-gz.edu.cn"},
+{cat:"c1", tier:"tnone", name:"香港城市大学（东莞）", city:"广东 · 东莞松山湖", lat:22.916, lng:113.885,
+ partner:"香港城市大学（中方母体：东莞理工学院/东莞市政府）",
+ intake:"高考统招，按高考成绩择优录取",
+ diploma:"港城东莞毕业证书+学士学位；香港城市大学学士学位",
+ strong:"计算机科学与技术、智能制造工程、材料科学与工程、能源与动力工程、网络空间安全",
+ note:"母体东莞理工学院为双非；2024 年首届招生，专业以教育部批复为准。", url:"https://uga.cityu-dg.edu.cn"},
+
+/* ---- 第二类：计划内 · 非独立法人合作机构（双文凭）示例 ---- */
+{cat:"c2", tier:"t985", name:"上海交通大学密西根学院", city:"上海", lat:31.027, lng:121.437,
+ partner:"美国密歇根大学安娜堡分校",
+ intake:"高考统招（交大中外合作办学专业组）",
+ diploma:"上海交大毕业证书+学士学位；密歇根大学学士学位",
+ strong:"机械工程、电子与计算机工程、能源与动力工程、航空航天工程",
+ note:"母体上海交大 985/211/双一流；工科强院，全英文/双语培养。", url:"https://www.ji.sjtu.edu.cn"},
+{cat:"c2", tier:"t985", name:"浙江大学爱丁堡大学联合学院（ZJE）", city:"浙江 · 海宁", lat:30.519, lng:120.699,
+ partner:"英国爱丁堡大学",
+ intake:"高考统招（浙大海宁国际校区）",
+ diploma:"浙大毕业证书+学士学位；爱丁堡大学学士学位",
+ strong:"生物医学、生物信息学、智能医学工程",
+ note:"母体浙大 985/211/双一流；生物医学、生物信息学、智能医学工程等双学位专业。", url:"https://zje.zju.edu.cn"},
+{cat:"c2", tier:"t985", name:"浙大伊利诺伊大学厄巴纳香槟校区联合学院（ZJUI）", city:"浙江 · 海宁", lat:30.518, lng:120.701,
+ partner:"美国伊利诺伊大学厄巴纳香槟校区（UIUC）",
+ intake:"高考统招（浙大海宁国际校区）",
+ diploma:"浙大毕业证书+学士学位；UIUC 学士学位",
+ strong:"电子与计算机工程、电气工程及其自动化、机械工程、土木工程",
+ note:"母体浙大 985/211/双一流；电子与计算机工程、电气、机械、土木等工科专业。", url:"https://www.intl.zju.edu.cn/zh-hans/admissions"},
+{cat:"c2", tier:"t985", name:"北京航空航天大学中法工程师学院", city:"北京", lat:39.981, lng:116.351,
+ partner:"法国中央理工集团（Centrale 等）",
+ intake:"高考统招",
+ diploma:"北航毕业证书+学位；法方工程师/学位证书",
+ strong:"机械工程、材料科学与工程、电气工程、航空航天（中法工程师方向）",
+ note:"母体北航 985/211/双一流；中法工程师培养模式，本硕贯通特色。", url:"https://sfs.buaa.edu.cn"},
+{cat:"c2", tier:"t985", name:"中国人民大学中法学院", city:"江苏 · 苏州（人大苏州校区）", lat:31.299, lng:120.609,
+ partner:"法国合作高校及商学院（以学院备案为准）",
+ intake:"高考统招（人大苏州校区专业组）",
+ diploma:"人大毕业证书+学士学位；法方合作院校学位",
+ strong:"金融学、经济学、法语、工商管理",
+ note:"母体人大 985/211/双一流；财经、语言、法律等方向，外方合作方以官网为准。", url:"https://cfc.ruc.edu.cn"},
+{cat:"c2", tier:"t985", name:"同济大学中德工程学院", city:"上海", lat:31.287, lng:121.498,
+ partner:"德国应用科技大学联盟",
+ intake:"高考统招",
+ diploma:"同济毕业证书+学士学位；德方合作高校学位",
+ strong:"车辆工程、机械工程、建筑环境与能源应用、汽车服务工程",
+ note:"母体同济 985/211/双一流；机电、汽车、土木、经管等中德合作方向。", url:"https://fh.cie.tongji.edu.cn"},
+{cat:"c2", tier:"t985", name:"大连理工大学莱斯特国际学院", city:"辽宁 · 盘锦", lat:40.997, lng:121.436,
+ partner:"英国莱斯特大学",
+ intake:"高考统招",
+ diploma:"大连理工毕业证书+学士学位；莱斯特大学学士学位",
+ strong:"化学工程与工艺、材料科学与工程、应用物理学、应用化学",
+ note:"母体大工 985/211/双一流；化工、材料、数理等合作专业。", url:"https://www.dlut.edu.cn"},
+{cat:"c2", tier:"t211", name:"西南交通大学利兹学院", city:"四川 · 成都", lat:30.756, lng:103.986,
+ partner:"英国利兹大学",
+ intake:"高考统招（计算机、机械、电子信息、土木、材料等中外合作专业）",
+ diploma:"西南交大毕业证书+学士学位；利兹大学学士学位",
+ strong:"计算机科学与技术、机械设计制造及其自动化、电子信息工程、土木工程、材料科学与工程",
+ note:"母体西南交大 211/双一流；4 年在国内学习，优秀者三/四年级可赴利兹就读。", url:"https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm"},
+{cat:"c2", tier:"t211", name:"北京交通大学兰卡斯特大学学院（威海校区）", city:"山东 · 威海", lat:37.420, lng:122.130,
+ partner:"英国兰卡斯特大学",
+ intake:"高考统招（通信工程、计算机、环境工程、工商管理、会计等，4+0）",
+ diploma:"北交大毕业证书+学士学位；兰卡斯特大学学士学位",
+ strong:"通信工程、计算机科学与技术、环境工程、工商管理、会计学",
+ note:"母体北交大 211/双一流；威海校区就读，学籍户籍在北京。", url:"https://zsw.bjtu.edu.cn"},
+{cat:"c2", tier:"t211", name:"武汉理工大学中外合作办学专业", city:"湖北 · 武汉", lat:30.521, lng:114.341,
+ partner:"澳大利亚蒙纳士大学 / 英国布鲁内尔大学 / 英国威尔士三一圣大卫大学等",
+ intake:"高考统招（材料、车辆工程、金融、产品设计等中外合作专业）",
+ diploma:"武汉理工毕业证书+学士学位；外方合作高校学位（按项目）",
+ strong:"材料科学与工程、车辆工程、金融学、产品设计",
+ note:"母体武汉理工 211/双一流；含 2+2 与 4+0 模式，具体以当年招生专业说明为准。", url:"https://zs.whut.edu.cn/zc/tzgg/202606/t20260612_1403028.shtml"},
+
+/* ---- 第三类：计划外 · 仅外方文凭（自主招生，面向不参加高考的国际课程学生） ---- */
+
+/* 一、备案 4+0（全程国内，仅外方学位） */
+{cat:"c3", tier:null, name:"北理工 × 美国犹他州立大学 国际经济 4+0", city:"北京 · 良乡校区", lat:39.742, lng:116.143,
+ partner:"美国犹他州立大学（Utah State University）",
+ intake:"自主招生，不占高考志愿；凭完整高中/国际课程成绩单 + 校内英语测试与面试录取",
+ diploma:"仅犹他州立大学学士学位（符合条件可做留服认证）；无中方学历学位",
+ strong:"国际经济",
+ fee:"2025 级四年学费共 39 万元（按学年 11 / 10 / 9 / 9 万元）；住宿费约 1.25–1.35 万元/年",
+ scholar:"简章未单列专项奖学金，以当年章程为准",
+ note:"批准书编号 MOE11US2A20020445O；可大二/大三后自愿申请赴美方本部学习。计划外自主招生，非统招。", url:"https://sice.bit.edu.cn/bkxm/bkzs/zmgj/dksw/b71133.htm"},
+{cat:"c3", tier:null, name:"中财 × 澳大利亚维多利亚大学 国贸（金融风险管理）4+0", city:"北京 · 海淀", lat:39.966, lng:116.322,
+ partner:"澳大利亚维多利亚大学（Victoria University）",
+ intake:"计划外自主招生；凭高中/国际课程成绩 + 面试录取，语言可后补；不占高考志愿",
+ diploma:"仅维多利亚大学商学学士学位（符合条件可认证）；无中方学历学位",
+ strong:"国际经济与贸易（国际贸易 / 金融风险管理）",
+ fee:"计划外 13 万元/学年；住宿费按学校标准收取",
+ scholar:"简章未单列专项奖学金，以当年章程为准",
+ note:"批准书编号 MOE11AU2A20040440O；大二末达标者可自费赴澳完成部分课程。", url:"https://site.cufe.edu.cn/info/1165/14836.htm"},
+{cat:"c3", tier:null, name:"集美大学 × 美国库克大学 工商管理 / 国际会计 4+0", city:"福建 · 厦门", lat:24.472, lng:118.092,
+ partner:"美国库克大学（Keuka College）",
+ intake:"自主招生；高中毕业证或同等学力，语言成绩可后补，参加面试",
+ diploma:"仅库克大学管理学理学学士学位（可留服认证）；无中方学历学位",
+ strong:"工商管理、国际会计",
+ fee:"5.9 万元/学年；报名费 200 元；住宿费按学校标准",
+ scholar:"设项目内奖学金：每学期 30% 以上学生获奖，特等 10000 元/学期、一等 5000、二等 3000、三等 1500",
+ note:"批准书编号 MOE35US2A20030290O / 291O；第四学年达标者可申请赴库克大学交换（3+1）。", url:"https://zmkkzs.jmu.edu.cn/info/1028/1481.htm"},
+{cat:"c3", tier:null, name:"上海大学悉尼工商学院 × 悉尼科技大学 4+0 学位项目", city:"上海 · 宝山", lat:31.324, lng:121.440,
+ partner:"澳大利亚悉尼科技大学（UTS）",
+ intake:"注意：4+0 学位通道主要面向参加高考考生；不高考或仅持境外高中毕业证/同等学力者，只能报同院 IUP（1+3 / 2+2.5），须参加学院英语+语数入学测试与面试",
+ diploma:"仅悉尼科技大学学士学位（符合条件可认证）；无中方学历学位",
+ strong:"工商管理、国际经济、金融",
+ fee:"4+0：6.9 万元/学年；IUP：首学年 7.8 万元（海外院校费用另计）；报名费 1200 元",
+ scholar:"设新生入学奖学金 6000 元（达特殊类型控制线 / 雅思 7.5 且写作 6.5 可申）；另有优秀学生、学业单项、雅思特别奖学金；赴 UTS 深造可申 1–2 万澳元留学奖学金",
+ note:"须在 crs.jsj.edu.cn 核对备案；不高考学生请勿误报 4+0 通道。", url:"https://silc.shu.edu.cn/2026zhaosheng.pdf"},
+{cat:"c3", tier:null, name:"沈阳师大 × 美国富特海斯州立大学 国贸 / 金融 / 市场营销 4+0", city:"辽宁 · 沈阳", lat:41.808, lng:123.436,
+ partner:"美国富特海斯州立大学（Fort Hays State University）",
+ intake:"自主招生；高中或同等学力，且满足其一：高考英语≥90 / 雅思 5.0 / 托福 61",
+ diploma:"仅富特海斯州立大学学士学位（可留服认证）；无中方学历学位",
+ strong:"国际经济与贸易、金融学、市场营销",
+ fee:"5 万元/学年；住宿费及其他按学校标准",
+ scholar:"简章未单列专项奖学金，以当年章程为准",
+ note:"办学许可证编号 MOE21USA02DFR20030044O；含 4+0 与 2+1+1 模式。", url:"https://cib.synu.edu.cn/2026/0706/c6923a114985/page.htm"},
+{cat:"c3", tier:null, name:"北理工 × 英国兰开夏大学 电子工程（2+1 / 3+0）", city:"北京 · 海淀", lat:39.960, lng:116.310,
+ partner:"英国中央兰开夏大学（University of Central Lancashire）",
+ intake:"自主招生；高中/国际课程成绩 + 校内数理与英语测试、面试；不占高考志愿",
+ diploma:"仅兰开夏大学电子工程工学学士学位（可留服认证）；中方不发学历学位",
+ strong:"电子工程",
+ fee:"大一、大二 7 万元/学年；大三按兰开夏国际生学费标准（2026–27 约 18500 英镑/学年，以校方当年公布为准）",
+ scholar:"简章未单列专项奖学金，以当年章程为准",
+ note:"批准书编号 MOE11GB2A19980919O；英本 3 年制，2+1 与 3+0 并行；1998 年起办学。", url:"https://sie.bit.edu.cn/docs//2026-06/8c17f9fbb3d44063b7d65fe5ebc9e07a.pdf"},
+{cat:"c3", tier:null, name:"上海理工大学中英国际学院 自主招生（一对多英校）", city:"上海 · 复兴路校区", lat:31.301, lng:121.489,
+ partner:"谢菲尔德大学、利兹大学、布拉德福德大学、哈德斯菲尔德大学、利兹贝克特大学、利物浦约翰摩尔大学、索尔福德大学",
+ intake:"自主招生；参加学院自主招生入学考试（笔试+面试），不占高考志愿；提供 4+0 / 2+2 / 2+1+1 路径",
+ diploma:"自主招生通道仅颁发英国合作大学学士学位（可认证）；统招通道才授中英双学位，二者勿混",
+ strong:"电子信息科学与技术、机械设计制造及其自动化、会展经济与管理、工商管理",
+ fee:"2026 自主招生国内学费 10 万元/年；英方学籍注册费 5000 元/年（大一、大二）；英语强化训练营 3000 元",
+ scholar:"优秀新生与学业奖学金以当年简章为准",
+ note:"非独立法人二级学院，2006 年教育部批准；一对多合作模式。报名前在 crs.jsj.edu.cn 核对备案。", url:"http://www.sbc.usst.edu.cn/15054/list.htm"},
+
+/* 二、CSCSE-SQA AD 3+1（国内 3 年 + 海外 1 年） */
+{cat:"c3", tier:null, name:"对外经贸大学 SQA AD（3+1）", city:"北京 · 朝阳", lat:39.981, lng:116.434,
+ partner:"中留服（CSCSE）× 英国苏格兰学历管理委员会（SQA），对接英/澳/新等 50 余所合作校",
+ intake:"自主招生；高中或同等学力，雅思 5.0 可免试，否则参加校内英语测试与面试",
+ diploma:"国内获 SQA Advanced Diploma；赴海外 1 年取得外方合作大学学士学位（可留服认证）",
+ strong:"商务管理、国际理财、商务会计、国际贸易与商务",
+ fee:"8.98 万元/学年；SQA 注册及证书费按 SQA 当年标准另缴；住宿费据实收取",
+ scholar:"语言/学业优秀者可申请相关奖学金，以录取材料《学生手册》为准",
+ note:"SQA 为教育部留服中心与 SQA 政府间合作引进项目；海外阶段费用由外方学校收取。", url:"https://www.sce.com.cn/gjkc/bkzn.aspx"},
+{cat:"c3", tier:null, name:"上海财经大学 SQA AD（3+1）", city:"上海 · 杨浦", lat:31.299, lng:121.504,
+ partner:"CSCSE-SQA；对接萨里、东安格利亚、埃塞克斯、班戈、赫尔、中央昆士兰等 50 余所",
+ intake:"自主招生；高考英语≥90 或雅思 5.0，参加入学测试/面试",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方大学学士学位（可认证）",
+ strong:"商务会计、国际理财、国际商务",
+ fee:"8.28 万元/学年；住宿费四人间 1.08 万/年、二人间 1.62–1.98 万/年；留学服务费 7000–8000 元",
+ scholar:"高考成绩或语言成绩优异者可申请新生奖学金（详见学生手册）",
+ note:"2026 秋第 24 届招生；海外阶段英约 3–3.5 万英镑/年、澳约 6–6.5 万澳元/年。", url:"https://cdgj.sufe.edu.cn/f1/d1/c18814a258513/page.htm"},
+{cat:"c3", tier:null, name:"厦门大学 SQA AD（3+1）", city:"福建 · 漳州校区", lat:24.446, lng:118.080,
+ partner:"CSCSE-SQA；对接萨里、赫尔、德蒙福特、中央昆士兰等",
+ intake:"自主招生；高中/同等学力，参加学院入学测试与面试",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"国际贸易与商务、国际理财、商务会计、市场营销、供应链管理",
+ fee:"9 万元/学年；住宿费四人间 1200 元/学年；SQA 注册及证书费另缴",
+ scholar:"简章未单列专项奖学金，以当年章程为准",
+ note:"在厦大漳州校区内学习；海外阶段学费由外方学校按当年标准收取。", url:"https://liuxue.xmu.edu.cn/info/1057/15972.htm"},
+{cat:"c3", tier:null, name:"四川大学 SQA AD（3+1 / 2+1）", city:"四川 · 成都", lat:30.634, lng:104.067,
+ partner:"CSCSE-SQA；对接约克、埃克塞特、肯特、普利茅斯、考文垂等",
+ intake:"自主招生；高考达本科线且英语≥90，或雅思 5.0+ 面试录取；未达标者参加校内英语笔试+面试择优",
+ diploma:"SQA Advanced Diploma + 海外 1–2 年外方学士学位（可认证）",
+ strong:"商务管理、市场营销、人力资源管理、国际理财、商务会计、计算机软件开发",
+ fee:"语言阶段 6.5 万元/年；专业课商科 6.5 万元/年、计算机软件开发 6.98 万元/年；住宿费另计",
+ scholar:"简章未单列专项奖学金，以当年章程为准",
+ note:"3+1 在眉山/江安校区，2+1 在江安校区；学费、住宿费由川大统一收取。", url:"http://cis.scu.edu.cn/app/article/684"},
+{cat:"c3", tier:null, name:"北京交通大学 SQA AD（3+1）", city:"北京 / 唐山校区", lat:39.960, lng:116.359,
+ partner:"CSCSE-SQA；对接英/澳/加/新西兰/新加坡/匈牙利等 50 余所",
+ intake:"自主招生；高中/同等学力，参加入学测试",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"物流与供应链管理、人力资源管理、国际金融理财、商务管理、商务会计、市场营销",
+ fee:"7 万元/学年；SQA 注册费约 5000–7000 元（大二一次性）；住宿北京四人间 1.5 万/年、唐山二人间 7200 元/年",
+ scholar:"简章未单列专项奖学金，以当年章程为准",
+ note:"海外阶段学费约 8–16 万元/年，按外方当年国际生标准。", url:"https://liuxue.bjtu.edu.cn/index.php?m=home&c=Lists&a=index&tid=69"},
+
+/* 三、校际 2+2 / 1.5+2 国际本科（计划外） */
+{cat:"c3", tier:null, name:"暨南大学国际学院 2+2 国际本科", city:"广东 · 广州石牌", lat:23.130, lng:113.350,
+ partner:"对接英国、澳大利亚、新西兰、美国等合作院校（以当年备案名单为准）",
+ intake:"自主招生；高中毕业证/同等学力，雅思一般 6.0 左右，参加材料审核与面试",
+ diploma:"仅外方合作大学学士学位；中方阶段一般无中方学历学位",
+ strong:"金融学、金融科技、国际商务管理、国际贸易、计算机科学与技术、网络与新媒体、戏剧影视/动画/播音等传媒艺术",
+ fee:"商科类 7.5 万元/学年；艺术传媒类 8.5 万元/学年（不含作品集）；大三大四按海外院校标准",
+ scholar:"成绩优异者可申 1–3 万元/年入学奖学金，合作海外院校另设专项学费优惠（具体以简章为准）",
+ note:"报名前须在 crs.jsj.edu.cn 核对备案与可认证学位；学费以学校当年核准标准为准。", url:"https://www.jnu.edu.cn"},
+{cat:"c3", tier:null, name:"上海外国语大学海外合作学院 2+2 / 1.5+2 国际本科", city:"上海 · 虹口", lat:31.237, lng:121.440,
+ partner:"新西兰怀卡托大学、澳大利亚莫纳什大学、加拿大阿尔伯塔/约克、美国天普等",
+ intake:"自主招生；高中毕业生或大一在读，参加入学笔试+口试+面试；雅思 5.5 可免笔试",
+ diploma:"仅外方合作大学学士学位（学分豁免项目，达标直入外方大二）",
+ strong:"管理、人文、计算机、传媒、会计、供应链、心理学等（按国别项目）",
+ fee:"管理/人文/商科 6–8.5 万元/学年；计算机/美加方向约 10 万元/学年；不含教材、住宿、留学服务费",
+ scholar:"简章未单列校内奖学金；海外合作院校按成绩设奖学金，以外方标准为准",
+ note:"另有 1+2/3 留学预科；报名费 500 元。", url:"https://hwliuxue.shisu.edu.cn/jianzhang/12128.html"},
+
+/* 四、渠道与其余同类项目（未逐一列示，口径以当年简章为准） */
+/* 二（续）：中留服 SQA AD 名录内其余承办院校（名录核验；学费/奖学金以当年简章为准） */
+{cat:"c3", tier:null, name:"北京理工大学 SQA AD（3+1）", city:"北京", lat:39.960, lng:116.310,
+ partner:"CSCSE-SQA 授权承办；对接英/澳/新等合作院校",
+ intake:"自主招生；高中/同等学力，校内英语测试或语言成绩录取，不强制高考",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可留服认证）",
+ strong:"商务管理、计算机等（以中心当年专业为准）",
+ fee:"国内阶段学费以当年简章为准（SQA 常见约 5–9 万元/学年，注册及证书费另缴）",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 国内合作院校名录；报名前在 portal.cscse.edu.cn 核对在办状态。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"北京第二外国语学院 SQA AD（3+1）", city:"北京", lat:39.949, lng:116.553,
+ partner:"CSCSE-SQA 授权承办；对接英国、澳洲院校",
+ intake:"自主招生；高中/同等学力，校内测试或语言成绩录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"国际商务、会展、传媒等（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；语言氛围较强。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"首都师范大学 SQA AD（3+1）", city:"北京", lat:39.907, lng:116.308,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内英语测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、教育管理方向（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；师范背景。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"中央财经大学 SQA AD（3+1）", city:"北京 · 海淀", lat:39.966, lng:116.322,
+ partner:"CSCSE-SQA 授权承办；对接英/澳合作院校",
+ intake:"自主招生；高中/同等学力，校内测试或语言成绩录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"会计、金融、商务管理（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"与中财×维多利亚 4+0 为不同项目，勿混；列入 SQA 名录。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"中国石油大学（北京）SQA AD（3+1）", city:"北京 · 昌平", lat:40.220, lng:116.260,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内英语测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商务、能源相关商科（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"华东师范大学 SQA AD（3+1）", city:"上海 · 普陀", lat:31.228, lng:121.423,
+ partner:"CSCSE-SQA 授权承办；对接英国、澳洲院校",
+ intake:"自主招生；高中/同等学力，校内测试或语言成绩录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、教育、传媒方向（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；985 主办。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"上海立信会计金融学院 SQA AD（3+1）", city:"上海 · 浦东", lat:31.200, lng:121.512,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内测试或语言成绩录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"会计、金融（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；财会特色。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"南京航空航天大学 SQA AD（3+1）", city:"江苏 · 南京", lat:32.041, lng:118.819,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，数理成绩优先，校内测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、计算机方向（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；211 主办。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"广东财经大学 SQA AD（3+1）", city:"广东 · 广州", lat:23.108, lng:113.272,
+ partner:"CSCSE-SQA 授权承办；对接英国、澳洲院校",
+ intake:"自主招生；高中/同等学力，校内测试或语言成绩录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"会计、金融、商务管理（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；华南财经类。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"广东金融学院 SQA AD（3+1）", city:"广东 · 广州 / 清远", lat:23.150, lng:113.530,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"金融、会计、商务（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"华南师范大学 SQA AD（3+1）", city:"广东 · 广州", lat:23.143, lng:113.340,
+ partner:"CSCSE-SQA 授权承办；对接英国、新加坡院校",
+ intake:"自主招生；高中/同等学力，校内测试或语言成绩录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商务会计、市场营销、人力资源、教育管理方向（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；师范背景，适合申教育硕士。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"青岛理工大学 SQA AD（3+1）", city:"山东 · 青岛", lat:36.090, lng:120.340,
+ partner:"CSCSE-SQA 授权承办；对接英国、澳洲、新加坡院校",
+ intake:"自主招生；高中/同等学力，数理优先，校内测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、工程商务（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；工科背景。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"山东师范大学 SQA AD（3+1）", city:"山东 · 济南", lat:36.665, lng:117.060,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内测试或语言成绩录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、传媒、教育方向（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；师范背景。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"中国石油大学（华东）SQA AD（3+1）", city:"山东 · 青岛", lat:36.062, lng:120.195,
+ partner:"CSCSE-SQA 授权承办；对接英国工科院校",
+ intake:"自主招生；高中/同等学力，校内英语测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商务、能源相关商科（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"电子科技大学 SQA AD（3+1）", city:"四川 · 成都", lat:30.753, lng:103.927,
+ partner:"CSCSE-SQA 授权承办；对接英/澳合作院校",
+ intake:"自主招生；高中/同等学力，校内测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、计算机方向（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；985 主办。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"福建师范大学协和学院 SQA AD（3+1）", city:"福建 · 福州", lat:26.080, lng:119.290,
+ partner:"CSCSE-SQA 授权承办；对接英国、加拿大、新加坡等院校",
+ intake:"自主招生；高中/同等学力，艺术方向需作品集，校内测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、传媒、艺术设计（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"独立学院；全国独立学院首家 SQA 海外授课中心。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/2025061016223690738/index.html"},
+{cat:"c3", tier:null, name:"大连外国语大学 SQA AD（3+1）", city:"辽宁 · 大连", lat:38.960, lng:121.570,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内测试或语言成绩录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商务、语言相关方向（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；外语特色。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"济南大学 SQA AD（3+1）", city:"山东 · 济南", lat:36.658, lng:117.003,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内英语测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、计算机、艺术设计（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"武汉理工大学 SQA AD（3+1）", city:"湖北 · 武汉", lat:30.530, lng:114.360,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、工程商务、计算机（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；211 主办。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"西安外国语大学 SQA AD（3+1）", city:"陕西 · 西安", lat:34.210, lng:108.930,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内测试或语言成绩录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商务、传媒、语言相关方向（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；外语特色。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"西安科技大学高新学院 SQA AD（3+1）", city:"陕西 · 西安", lat:34.070, lng:108.920,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、计算机（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；独立学院。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"贵州师范大学 SQA AD（3+1）", city:"贵州 · 贵阳", lat:26.586, lng:106.671,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、教育方向（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"西安明德理工学院 SQA AD（3+1）", city:"陕西 · 西安", lat:34.050, lng:108.900,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、计算机、工科方向（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；民办本科。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"新疆农业大学 SQA AD（3+1）", city:"新疆 · 乌鲁木齐", lat:43.820, lng:87.610,
+ partner:"CSCSE-SQA 授权承办；对接英国合作院校",
+ intake:"自主招生；高中/同等学力，校内测试录取",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商务管理（以当年专业为准）",
+ fee:"国内阶段学费以当年简章为准；SQA 注册费另缴",
+ scholar:"以当年简章为准",
+ note:"列入中留服 SQA AD 名录；西部承办院校。", url:"https://portal.cscse.edu.cn/lxfwzx/gjjl/gjxm/sqa-ad/gnhzyx/index.html"},
+{cat:"c3", tier:null, name:"上海交通大学 金藤计划 SQA AD（3+1）", city:"上海 · 长宁", lat:31.190, lng:121.430,
+ partner:"CSCSE-SQA 授权承办；对接英/澳/新等合作院校",
+ intake:"自主招生；高中/同等学力，校内英语测试（笔试+面试）录取，不强制高考",
+ diploma:"SQA Advanced Diploma + 海外 1 年外方学士学位（可认证）",
+ strong:"商科、计算机、艺术与设计（以当年专业为准）",
+ fee:"国内阶段学费以当年金藤计划简章为准；SQA 注册及证书费另缴",
+ scholar:"以当年简章为准",
+ note:"上海交大终身教育学院承办；列入 SQA AD 体系，报名前核对在办状态。", url:"https://www.guoji.sjtu.edu.cn/goldenivy/"},
+{cat:"c3", tier:null, name:"其他 2+2 / 1.5+2 校际项目（西北政法 / 武汉理工 / 重庆工商 等）", city:"全国多所高校国际教育学院", lat:30.593, lng:104.066,
+ partner:"各校与境外合作院校（须在备案名单内）",
+ intake:"自主招生；凭高中成绩/语言/面试录取，无需高考志愿",
+ diploma:"仅外方院校学位；中方阶段一般无中方学历学位",
+ strong:"以各校当年对接专业为准（法学/商法、车辆工程、数字媒体、会计、计算机、产品设计等）",
+ fee:"国内阶段约 5–8.5 万元/学年，以当年简章为准",
+ scholar:"部分院校设入学/学业奖学金，需逐校核验",
+ note:"报名前务必在 crs.jsj.edu.cn 核对备案，并确认学位可做留服认证。", url:"https://www.crs.jsj.edu.cn"},
+{cat:"c3", tier:null, name:"1+3 / 1+2 留学预科（北外 / 上外 / 中传 / 川大 等）", city:"全国多所高校培训基地", lat:39.907, lng:116.397,
+ partner:"对接英国、澳大利亚、新西兰、美国、新加坡等海外本科院校",
+ intake:"门槛相对最低；高中在读/毕业即可报名，语言未达标可参加校内语言班后补",
+ diploma:"仅海外院校学士学位（预科不发国内文凭）",
+ strong:"传媒、计算机、商科、艺术、工科等（按对接院校）",
+ fee:"国内预科阶段约 4–8 万元/学年，以当年简章为准",
+ scholar:"预科阶段一般无专项奖学金；海外阶段按外方标准",
+ note:"适合国际课程学分不足、需先在国内过渡一年者；属留学预备路径，非学历教育。", url:"https://www.crs.jsj.edu.cn"},
+{cat:"c3", tier:null, name:"计划外 4+0 备案渠道总览（认证与风险提示）", city:"全国（教育部批准的少数机构/项目）", lat:30.593, lng:104.066,
+ partner:"境外合作院校（以教育部批复为准）",
+ intake:"自主招生，不纳入高考统招",
+ diploma:"仅外方学位；4+0 无境外学习事实，认证口径与境外学历不同",
+ strong:"以教育部批复专业为准",
+ fee:"各校差异大，5–13 万元/学年不等，以当年简章为准",
+ scholar:"逐校设置，须查当年简章",
+ note:"风险：考公、国企招聘、落户及留学人员政策可能受限；仅可做中外合作办学认证。报名前在 crs.jsj.edu.cn 核验备案与认证口径。", url:"https://jsj.moe.gov.cn/n2/12141/12141/2098.shtml"},
+
+/* ---- 补充 B：港澳台侨联招 ---- */
+{cat:"lh", tier:null, name:"普通高校联合招收华侨港澳台学生（全国联招）", city:"政策 · 面向全国内地高校", lat:39.904, lng:116.407,
+ partner:"—（教育部/省级联招办组织）",
+ intake:"港澳考生持港澳居民来往内地通行证/居住证+港澳身份证；台湾考生持台胞证+台湾身份证明；华侨须满足居留年限",
+ diploma:"按所报考内地高校计划，毕业获中方学历学位",
+ strong:"按所报考内地高校专业为准",
+ note:"联考单独命题、单独划线，不占普通高考志愿；简章见国务院港澳办官网。", url:"https://www.hmo.gov.cn/2026/09/03/ARTIX7oMNa4o4EHSW2Um2SRa260903.shtml"},
+
+/* ---- 香港高校 ---- */
+{cat:"hk", tier:null, intlOk:true, name:"香港中文大学（统招 / 国际学历双通道）", city:"香港 · 沙田", lat:22.413, lng:114.208,
+ partner:"香港高校",
+ intake:"①高考统招提前批填报志愿；②非本地海外/其他学历通道，凭 A-Level/IB/SAT 等国际课程成绩申请",
+ diploma:"香港中文大学学士学位",
+ strong:"商科、中国语言文学、传播学、计算机、医学（按学院）",
+ note:"两条通道择一申请，不可重复；统招提前批未录取不影响后续内地批次。", url:"https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/application-guides/"},
+{cat:"hk", tier:null, intlOk:true, name:"香港大学（内地高考 / 国际学历双通道）", city:"香港 · 薄扶林", lat:22.283, lng:114.137,
+ partner:"香港高校",
+ intake:"①内地本科生计划：独立网申+高考成绩+面试；②国际/非联招（IAS/NJ）：凭 IB/A-Level/AP/SAT 等国际课程成绩申请，不强制高考",
+ diploma:"香港大学学士学位",
+ strong:"医学、法律、商科、建筑、计算机、文理基础学科",
+ note:"两条通道择一申请；IB 一般 32–34 分起，医/法/牙科要求更高；雅思 6.5 / 托福 93 左右。", url:"https://admissions.hku.hk/apply/international-qualifications"},
+{cat:"hk", tier:null, intlOk:true, name:"香港科技大学（内地高考 / 国际学历双通道）", city:"香港 · 清水湾", lat:22.336, lng:114.266,
+ partner:"香港高校",
+ intake:"①独立网申+高考成绩+面试；②非联招/国际生通道，凭 IB/A-Level/AP 等国际课程成绩申请",
+ diploma:"香港科技大学学士学位",
+ strong:"工程、计算机、商科、数据科学、人工智能",
+ note:"不占统招志愿；国际课程通道门槛与名额以当年简章为准。", url:"https://join.hkust.edu.hk"},
+{cat:"hk", tier:null, intlOk:true, name:"香港城市大学（内地高考 / 国际学历双通道）", city:"香港 · 九龙塘", lat:22.317, lng:114.179,
+ partner:"香港高校",
+ intake:"①独立网申+高考成绩+（部分专业）面试；②非联招/国际生通道，凭 IB/A-Level/AP 等成绩申请",
+ diploma:"香港城市大学学士学位",
+ strong:"工程、计算机、商科、创意媒体、材料",
+ note:"内地非高考通道面向持 IB/A-Level/IAL 等非高考高中文凭者，名额有限；注意与“香港城市大学（东莞）”区分。", url:"https://www.cityu.edu.hk/admo/admissions/mainland-non-gaokao-admission"},
+{cat:"hk", tier:null, intlOk:true, name:"香港理工大学（内地高考 / 国际学历双通道）", city:"香港 · 红磡", lat:22.303, lng:114.179,
+ partner:"香港高校",
+ intake:"①独立网申+高考成绩+面试；②非联招/国际生通道，凭 IB/A-Level/AP 等成绩申请",
+ diploma:"香港理工大学学士学位",
+ strong:"工程、酒店管理、设计、护理、物流与航运",
+ note:"国际课程通道门槛与名额以当年简章为准。", url:"https://www.polyu.edu.hk"},
+{cat:"hk", tier:null, intlOk:true, name:"香港浸会大学（内地高考 / 国际学历双通道）", city:"香港 · 九龙塘", lat:22.337, lng:114.178,
+ partner:"香港高校",
+ intake:"①独立网申+高考成绩+面试；②非联招/国际生通道，凭 IB/A-Level/AP 等成绩申请",
+ diploma:"香港浸会大学学士学位",
+ strong:"传播学、商科、中医药、计算机、影视艺术",
+ note:"国际课程通道门槛与名额以当年简章为准。", url:"https://admissions.hkbu.edu.hk"},
+{cat:"hk", tier:null, intlOk:true, name:"岭南大学 / 香港教育大学 / 香港树仁 / 都会 / 恒生 / 演艺 / 东华 / 高等科技等（部分设国际通道）", city:"香港", lat:22.360, lng:114.150,
+ partner:"香港高校（独立招生为主）",
+ intake:"独立网申；高考通道凭高考成绩+英语单科+面试；部分院校另设非联招/国际课程通道",
+ diploma:"对应香港高校学士学位",
+ strong:"人文社科、教育、商科、创意艺术等（按院校）",
+ note:"并非每所院校均开放国际课程通道，须逐校核验官网；香港珠海学院 2023 年起加入高考统招本科批；完整名单见阳光高考港澳招生指南。", url:"https://gaokao.chsi.com.cn/gkzt/gagx2026"},
+
+/* ---- 澳门高校 ---- */
+{cat:"mo", tier:null, name:"澳门大学（独立招生）", city:"澳门 · 氹仔", lat:22.120, lng:113.544,
+ partner:"澳门高校",
+ intake:"独立网申 + 高考成绩 + 英语单科（通常要求≥110/150）",
+ diploma:"澳门大学学士学位",
+ strong:"中医药、葡语、商科、计算机、工程",
+ note:"不占统招志愿，录取不影响内地高校投档。", url:"https://www.um.edu.mo"},
+{cat:"mo", tier:null, name:"澳门理工大学（独立招生）", city:"澳门", lat:22.193, lng:113.544,
+ partner:"澳门高校",
+ intake:"独立网申 + 高考成绩择优",
+ diploma:"澳门理工大学学士学位",
+ strong:"跨境电子商务、计算机、酒店管理、翻译、艺术设计", url:"https://www.mpu.edu.mo"},
+{cat:"mo", tier:null, intlOk:true, name:"澳门科技大学（高考 / 国际课程双通道）", city:"澳门 · 氹仔", lat:22.154, lng:113.567,
+ partner:"澳门高校",
+ intake:"①应届高考生通道：网申+高考成绩+英语要求；②持国际课程成绩内地生直接入学通道：凭 IB/A-Level/IAL/SAT/ACT/AP/加澳高中文凭等申请，不强制高考",
+ diploma:"澳门科技大学学士学位",
+ strong:"中医药、商科、酒店旅游、计算机、法学",
+ note:"国际课程通道面向内地学校国际课程学生或内地以外学校持国际课程成绩的内地户籍高中应届毕业生；名额与要求逐年波动，以当年简章为准。", url:"https://www.must.edu.mo/cn/admission/undergraduate/mainland/requirements"},
+{cat:"mo", tier:null, name:"澳门旅游大学 / 澳门镜湖护理学院 / 澳门城市大学", city:"澳门", lat:22.170, lng:113.555,
+ partner:"澳门高校（独立招生）",
+ intake:"独立网申，凭高考成绩/单科及面试录取",
+ diploma:"对应澳门高校学士学位",
+ strong:"旅游酒店、护理、城市管理、葡语（按院校）", note:"具体专业与门槛以各校官网为准。", url:"https://gaokao.chsi.com.cn/gkzt/gagx2026"},
+
+/* ---- 台湾 ---- */
+{cat:"tw", tier:null, name:"台湾地区高校（陆生联招）", city:"台湾 · 台北（示意点）", lat:25.033, lng:121.565,
+ partner:"台湾高校",
+ intake:"大陆陆生联招，限指定户籍省市，须提交高考成绩；国际课程仅作补充材料，不能替代高考",
+ diploma:"对应台湾高校学士学位",
+ strong:"按所报考台湾高校专业为准",
+ note:"当前陆生赴台政策与名额存在变动，报名前须核对最新官方公告。", url:"https://gaokao.chsi.com.cn"}
+];
+
+/* ===== 全部 985（39）与 纯211（77）普通高考院校 ===== */
+const UNIS = [
+/* ---- 985 院校 ---- */
+{cat:"u985", tier:"t985", name:"北京大学", city:"北京", lat:39.987, lng:116.305, strong:"数学、物理、化学、生物、中文、历史、经济、法学、医学"},
+{cat:"u985", tier:"t985", name:"清华大学", city:"北京", lat:40.003, lng:116.326, strong:"计算机、电子信息、自动化、建筑、土木、经济金融、材料"},
+{cat:"u985", tier:"t985", name:"中国人民大学", city:"北京", lat:39.972, lng:116.318, strong:"经济学、法学、新闻传播、工商管理、社会学、哲学"},
+{cat:"u985", tier:"t985", name:"北京航空航天大学", city:"北京", lat:39.981, lng:116.351, strong:"航空宇航、计算机、仪器科学、材料、控制"},
+{cat:"u985", tier:"t985", name:"北京理工大学", city:"北京", lat:39.959, lng:116.303, strong:"兵器科学、机械、电子信息、控制、材料"},
+{cat:"u985", tier:"t985", name:"北京师范大学", city:"北京", lat:39.961, lng:116.367, strong:"教育学、心理学、中国语言文学、地理学、数学、环境"},
+{cat:"u985", tier:"t985", name:"中国农业大学", city:"北京", lat:40.014, lng:116.342, strong:"农业工程、食品科学、动物科学、农学、生物"},
+{cat:"u985", tier:"t985", name:"中央民族大学", city:"北京", lat:39.954, lng:116.322, strong:"民族学、社会学、少数民族语言文学"},
+{cat:"u985", tier:"t985", name:"南开大学", city:"天津", lat:39.105, lng:117.163, strong:"数学、化学、经济、金融、历史、统计学"},
+{cat:"u985", tier:"t985", name:"天津大学", city:"天津", lat:39.108, lng:117.171, strong:"化工、建筑、土木、仪器科学、管理科学"},
+{cat:"u985", tier:"t985", name:"大连理工大学", city:"辽宁 · 大连", lat:38.881, lng:121.523, strong:"化工、机械、土木、力学、材料、环境"},
+{cat:"u985", tier:"t985", name:"东北大学", city:"辽宁 · 沈阳", lat:41.761, lng:123.433, strong:"控制科学、冶金、材料、计算机、机械"},
+{cat:"u985", tier:"t985", name:"吉林大学", city:"吉林 · 长春", lat:43.881, lng:125.325, strong:"化学、车辆工程、地质资源、考古、医学、法学"},
+{cat:"u985", tier:"t985", name:"哈尔滨工业大学", city:"黑龙江 · 哈尔滨", lat:45.747, lng:126.634, strong:"航天、机械、材料、控制、计算机、土木"},
+{cat:"u985", tier:"t985", name:"复旦大学", city:"上海", lat:31.298, lng:121.503, strong:"数学、物理、化学、经济、新闻、中文、基础医学"},
+{cat:"u985", tier:"t985", name:"上海交通大学", city:"上海", lat:31.027, lng:121.437, strong:"机械、船舶海洋、临床医学、计算机、经管、材料"},
+{cat:"u985", tier:"t985", name:"同济大学", city:"上海", lat:31.287, lng:121.498, strong:"土木、建筑、城乡规划、车辆工程、环境、交通"},
+{cat:"u985", tier:"t985", name:"华东师范大学", city:"上海", lat:31.225, lng:121.445, strong:"教育学、地理学、统计学、心理学、中文、生态"},
+{cat:"u985", tier:"t985", name:"南京大学", city:"江苏 · 南京", lat:32.117, lng:118.963, strong:"天文、物理、化学、地质、计算机、中文、外国语"},
+{cat:"u985", tier:"t985", name:"东南大学", city:"江苏 · 南京", lat:32.057, lng:118.815, strong:"建筑、土木、交通、生物医学工程、电子信息"},
+{cat:"u985", tier:"t985", name:"浙江大学", city:"浙江 · 杭州", lat:30.264, lng:120.127, strong:"计算机、控制、光学工程、农业工程、机械、材料、临床医学"},
+{cat:"u985", tier:"t985", name:"中国科学技术大学", city:"安徽 · 合肥", lat:31.836, lng:117.171, strong:"物理、化学、天文、数学、材料、计算机、核科学"},
+{cat:"u985", tier:"t985", name:"厦门大学", city:"福建 · 厦门", lat:24.437, lng:118.084, strong:"经济、会计、化学、海洋科学、新闻、法学"},
+{cat:"u985", tier:"t985", name:"山东大学", city:"山东 · 济南", lat:36.675, lng:117.005, strong:"数学、材料、化学、临床医学、中文、控制"},
+{cat:"u985", tier:"t985", name:"中国海洋大学", city:"山东 · 青岛", lat:36.162, lng:120.515, strong:"海洋科学、水产、食品科学、环境科学"},
+{cat:"u985", tier:"t985", name:"武汉大学", city:"湖北 · 武汉", lat:30.542, lng:114.355, strong:"法学、测绘、遥感、图书情报、中文、化学、马克思主义理论"},
+{cat:"u985", tier:"t985", name:"华中科技大学", city:"湖北 · 武汉", lat:30.512, lng:114.413, strong:"机械、光学工程、临床医学、电气、计算机、公共卫生"},
+{cat:"u985", tier:"t985", name:"中南大学", city:"湖南 · 长沙", lat:28.175, lng:112.925, strong:"矿业工程、冶金、材料、土木、临床医学、机械"},
+{cat:"u985", tier:"t985", name:"湖南大学", city:"湖南 · 长沙", lat:28.173, lng:112.942, strong:"化学、机械、土木、建筑、工商管理、设计"},
+{cat:"u985", tier:"t985", name:"国防科技大学", city:"湖南 · 长沙", lat:28.219, lng:112.988, strong:"计算机、软件工程、信息通信、航天（军事类，招生特殊）", note:"军事院校，招生与体检政审要求特殊，须按军方招生简章报考。"},
+{cat:"u985", tier:"t985", name:"中山大学", city:"广东 · 广州", lat:23.096, lng:113.298, strong:"临床医学、工商管理、哲学、化学、生物、海洋科学"},
+{cat:"u985", tier:"t985", name:"华南理工大学", city:"广东 · 广州", lat:23.035, lng:113.399, strong:"轻工技术、材料、化学工程、建筑、食品、机械"},
+{cat:"u985", tier:"t985", name:"重庆大学", city:"重庆", lat:29.591, lng:106.115, strong:"机械、仪器、土木、建筑、电气、材料"},
+{cat:"u985", tier:"t985", name:"四川大学", city:"四川 · 成都", lat:30.628, lng:104.072, strong:"口腔医学、临床、材料、化学、中文、数学、水利"},
+{cat:"u985", tier:"t985", name:"电子科技大学", city:"四川 · 成都", lat:30.756, lng:103.927, strong:"电子科学与技术、信息通信、计算机、光学工程"},
+{cat:"u985", tier:"t985", name:"西安交通大学", city:"陕西 · 西安", lat:34.247, lng:108.981, strong:"动力工程、电气、机械、材料、管理、医学"},
+{cat:"u985", tier:"t985", name:"西北工业大学", city:"陕西 · 西安", lat:34.027, lng:108.908, strong:"航空宇航、材料、机械、计算机、航海"},
+{cat:"u985", tier:"t985", name:"西北农林科技大学", city:"陕西 · 杨凌", lat:34.261, lng:108.072, strong:"农学、植物保护、畜牧、林学、农业工程、食品"},
+{cat:"u985", tier:"t985", name:"兰州大学", city:"甘肃 · 兰州", lat:36.058, lng:103.834, strong:"化学、生态学、草学、物理、大气科学、地质"},
+
+/* ---- 纯 211（非985）77 所 ---- */
+{cat:"u211", tier:"t211", name:"北京科技大学", city:"北京", lat:39.992, lng:116.365, strong:"材料、冶金、矿业、机械、控制"},
+{cat:"u211", tier:"t211", name:"北京交通大学", city:"北京", lat:39.954, lng:116.359, strong:"交通运输、信息通信、系统科学、土木"},
+{cat:"u211", tier:"t211", name:"中央财经大学", city:"北京", lat:39.954, lng:116.351, strong:"应用经济学、金融、会计、财政"},
+{cat:"u211", tier:"t211", name:"北京邮电大学", city:"北京", lat:39.963, lng:116.352, strong:"信息通信、计算机、电子科学、网络安全"},
+{cat:"u211", tier:"t211", name:"中国政法大学", city:"北京", lat:39.967, lng:116.338, strong:"法学、政治学、社会学"},
+{cat:"u211", tier:"t211", name:"北京化工大学", city:"北京", lat:40.168, lng:116.407, strong:"化学工程、材料、化工过程机械"},
+{cat:"u211", tier:"t211", name:"对外经济贸易大学", city:"北京", lat:39.975, lng:116.426, strong:"应用经济学、国际贸易、工商管理、法学"},
+{cat:"u211", tier:"t211", name:"中国石油大学（北京）", city:"北京", lat:40.142, lng:116.180, strong:"石油与天然气工程、地质资源、化学工程"},
+{cat:"u211", tier:"t211", name:"北京中医药大学", city:"北京", lat:39.955, lng:116.414, strong:"中医学、中药学、中西医结合"},
+{cat:"u211", tier:"t211", name:"北京工业大学", city:"北京", lat:39.874, lng:116.486, strong:"土木工程、材料、光学工程、环境"},
+{cat:"u211", tier:"t211", name:"中国地质大学（北京）", city:"北京", lat:40.008, lng:116.345, strong:"地质资源、地质学、工程技术"},
+{cat:"u211", tier:"t211", name:"中国矿业大学（北京）", city:"北京", lat:39.992, lng:116.343, strong:"矿业工程、安全科学、地质资源"},
+{cat:"u211", tier:"t211", name:"北京外国语大学", city:"北京", lat:39.954, lng:116.328, strong:"外国语言文学、翻译、外交学"},
+{cat:"u211", tier:"t211", name:"中国传媒大学", city:"北京", lat:39.913, lng:116.460, strong:"新闻传播、戏剧影视、艺术学、信息传播"},
+{cat:"u211", tier:"t211", name:"北京林业大学", city:"北京", lat:40.007, lng:116.346, strong:"林学、风景园林、林业工程、生态"},
+{cat:"u211", tier:"t211", name:"华北电力大学（北京）", city:"北京", lat:40.060, lng:116.308, strong:"电气工程、动力工程、新能源"},
+{cat:"u211", tier:"t211", name:"北京体育大学", city:"北京", lat:40.018, lng:116.316, strong:"体育学、运动人体科学、体育教育"},
+{cat:"u211", tier:"t211", name:"中央音乐学院", city:"北京", lat:39.950, lng:116.358, strong:"音乐与舞蹈学、作曲、演奏", note:"艺术类招生，按专业校考与文化课要求报考。"},
+{cat:"u211", tier:"t211", name:"天津医科大学", city:"天津", lat:39.113, lng:117.130, strong:"临床医学、护理学、基础医学、肿瘤学"},
+{cat:"u211", tier:"t211", name:"河北工业大学", city:"天津（校址）", lat:39.180, lng:117.153, strong:"电气工程、材料、机械、化工", note:"河北省属 211，校址位于天津。"},
+{cat:"u211", tier:"t211", name:"华北电力大学（保定）", city:"河北 · 保定", lat:38.874, lng:115.462, strong:"电气工程、动力工程"},
+{cat:"u211", tier:"t211", name:"太原理工大学", city:"山西 · 太原", lat:37.873, lng:112.715, strong:"矿业工程、化学工程、材料、机械"},
+{cat:"u211", tier:"t211", name:"内蒙古大学", city:"内蒙古 · 呼和浩特", lat:40.817, lng:111.751, strong:"生态学、动物学、蒙古学、数学"},
+{cat:"u211", tier:"t211", name:"大连海事大学", city:"辽宁 · 大连", lat:38.872, lng:121.523, strong:"交通运输工程、船舶与海洋、轮机工程"},
+{cat:"u211", tier:"t211", name:"辽宁大学", city:"辽宁 · 沈阳", lat:41.803, lng:123.426, strong:"应用经济学、法学、金融学、文学"},
+{cat:"u211", tier:"t211", name:"东北师范大学", city:"吉林 · 长春", lat:43.862, lng:125.330, strong:"教育学、统计学、马克思主义理论、世界史"},
+{cat:"u211", tier:"t211", name:"延边大学", city:"吉林 · 延吉", lat:42.906, lng:129.510, strong:"外国语言文学（朝语）、药学、民族学"},
+{cat:"u211", tier:"t211", name:"哈尔滨工程大学", city:"黑龙江 · 哈尔滨", lat:45.771, lng:126.680, strong:"船舶海洋工程、控制、动力、水声工程"},
+{cat:"u211", tier:"t211", name:"东北林业大学", city:"黑龙江 · 哈尔滨", lat:45.724, lng:126.635, strong:"林学、林业工程、生态、野生动植物"},
+{cat:"u211", tier:"t211", name:"东北农业大学", city:"黑龙江 · 哈尔滨", lat:45.744, lng:126.735, strong:"畜牧学、食品科学、作物学、农业工程"},
+{cat:"u211", tier:"t211", name:"上海财经大学", city:"上海", lat:31.303, lng:121.491, strong:"应用经济学、会计、金融、财政"},
+{cat:"u211", tier:"t211", name:"华东理工大学", city:"上海", lat:31.148, lng:121.432, strong:"化学工程、材料、控制、制药工程"},
+{cat:"u211", tier:"t211", name:"上海大学", city:"上海", lat:31.248, lng:121.403, strong:"社会学、美术学、材料、机械、新闻"},
+{cat:"u211", tier:"t211", name:"东华大学", city:"上海", lat:31.212, lng:121.405, strong:"纺织科学与工程、材料、设计学"},
+{cat:"u211", tier:"t211", name:"上海外国语大学", city:"上海", lat:31.230, lng:121.437, strong:"外国语言文学、翻译、国际关系"},
+{cat:"u211", tier:"t211", name:"海军军医大学", city:"上海", lat:31.187, lng:121.506, strong:"基础医学、临床医学、药学、海军医学", note:"军事院校，招生与体检政审要求特殊。"},
+{cat:"u211", tier:"t211", name:"南京理工大学", city:"江苏 · 南京", lat:32.019, lng:118.865, strong:"兵器科学、化工、材料、机械、光学"},
+{cat:"u211", tier:"t211", name:"南京航空航天大学", city:"江苏 · 南京", lat:32.044, lng:118.797, strong:"航空宇航、力学、机械、电气、控制"},
+{cat:"u211", tier:"t211", name:"苏州大学", city:"江苏 · 苏州", lat:31.299, lng:120.619, strong:"材料、纺织、医学、化学、法学"},
+{cat:"u211", tier:"t211", name:"江南大学", city:"江苏 · 无锡", lat:31.532, lng:120.315, strong:"轻工技术、食品科学、设计学、纺织"},
+{cat:"u211", tier:"t211", name:"南京农业大学", city:"江苏 · 南京", lat:32.037, lng:118.829, strong:"作物学、农业资源、植物保护、食品、园艺"},
+{cat:"u211", tier:"t211", name:"南京师范大学", city:"江苏 · 南京", lat:32.066, lng:118.910, strong:"教育学、地理、中文、马克思主义理论"},
+{cat:"u211", tier:"t211", name:"河海大学", city:"江苏 · 南京", lat:32.039, lng:118.765, strong:"水利工程、土木工程、环境、水文"},
+{cat:"u211", tier:"t211", name:"中国矿业大学", city:"江苏 · 徐州", lat:34.214, lng:117.190, strong:"矿业工程、安全科学、地质、测绘"},
+{cat:"u211", tier:"t211", name:"中国药科大学", city:"江苏 · 南京", lat:32.073, lng:118.903, strong:"中药学、药学、制药工程"},
+{cat:"u211", tier:"t211", name:"合肥工业大学", city:"安徽 · 合肥", lat:31.775, lng:117.291, strong:"管理科学、机械、仪器、材料、电气"},
+{cat:"u211", tier:"t211", name:"安徽大学", city:"安徽 · 合肥", lat:31.783, lng:117.193, strong:"材料、化学、计算机、文学、法学"},
+{cat:"u211", tier:"t211", name:"福州大学", city:"福建 · 福州", lat:26.064, lng:119.197, strong:"化学、土木工程、管理科学、化工、电气"},
+{cat:"u211", tier:"t211", name:"南昌大学", city:"江西 · 南昌", lat:28.666, lng:115.808, strong:"材料、食品科学、化学、医学"},
+{cat:"u211", tier:"t211", name:"中国石油大学（华东）", city:"山东 · 青岛", lat:37.575, lng:121.521, strong:"石油天然气工程、地质资源、化学工程"},
+{cat:"u211", tier:"t211", name:"郑州大学", city:"河南 · 郑州", lat:34.749, lng:113.653, strong:"材料、化学、临床医学、土木、法学"},
+{cat:"u211", tier:"t211", name:"华中农业大学", city:"湖北 · 武汉", lat:30.471, lng:114.355, strong:"作物学、园艺、畜牧、食品、水产、生科"},
+{cat:"u211", tier:"t211", name:"华中师范大学", city:"湖北 · 武汉", lat:30.508, lng:114.362, strong:"教育学、中文、数学、政治、心理"},
+{cat:"u211", tier:"t211", name:"武汉理工大学", city:"湖北 · 武汉", lat:30.521, lng:114.341, strong:"材料、船舶海洋、汽车、土木、建材"},
+{cat:"u211", tier:"t211", name:"中国地质大学（武汉）", city:"湖北 · 武汉", lat:30.516, lng:114.400, strong:"地质资源、地质学、珠宝、环境"},
+{cat:"u211", tier:"t211", name:"中南财经政法大学", city:"湖北 · 武汉", lat:30.466, lng:114.343, strong:"法学、应用经济学、会计、财政"},
+{cat:"u211", tier:"t211", name:"湖南师范大学", city:"湖南 · 长沙", lat:28.180, lng:112.938, strong:"教育学、外国语言文学、数学、哲学"},
+{cat:"u211", tier:"t211", name:"暨南大学", city:"广东 · 广州", lat:23.131, lng:113.354, strong:"新闻传播、应用经济学、药学、中文、金融"},
+{cat:"u211", tier:"t211", name:"华南师范大学", city:"广东 · 广州", lat:23.148, lng:113.358, strong:"教育学、心理学、物理、数学"},
+{cat:"u211", tier:"t211", name:"广西大学", city:"广西 · 南宁", lat:22.833, lng:108.472, strong:"土木工程、轻工、畜牧、化学工程"},
+{cat:"u211", tier:"t211", name:"海南大学", city:"海南 · 海口", lat:20.058, lng:110.321, strong:"作物学（热带农业）、法学、食品、海洋"},
+{cat:"u211", tier:"t211", name:"西南大学", city:"重庆", lat:29.807, lng:106.433, strong:"教育学、心理学、蚕学、农业资源、数学"},
+{cat:"u211", tier:"t211", name:"西南交通大学", city:"四川 · 成都", lat:30.756, lng:103.986, strong:"交通运输、机械、土木、测绘、电气"},
+{cat:"u211", tier:"t211", name:"西南财经大学", city:"四川 · 成都", lat:30.677, lng:104.005, strong:"应用经济学、金融、会计、财政"},
+{cat:"u211", tier:"t211", name:"四川农业大学", city:"四川 · 雅安/成都", lat:30.713, lng:103.873, strong:"作物学、畜牧、林学、动物医学"},
+{cat:"u211", tier:"t211", name:"贵州大学", city:"贵州 · 贵阳", lat:26.453, lng:106.671, strong:"植物保护、矿业工程、材料、农药"},
+{cat:"u211", tier:"t211", name:"云南大学", city:"云南 · 昆明", lat:25.057, lng:102.868, strong:"民族学、生态学、生物学、化学、考古"},
+{cat:"u211", tier:"t211", name:"西藏大学", city:"西藏 · 拉萨", lat:29.646, lng:91.141, strong:"生态学、藏学、中国语言文学、临床医学"},
+{cat:"u211", tier:"t211", name:"西安电子科技大学", city:"陕西 · 西安", lat:34.139, lng:108.825, strong:"信息通信、电子科学、计算机、网络安全"},
+{cat:"u211", tier:"t211", name:"陕西师范大学", city:"陕西 · 西安", lat:34.158, lng:108.903, strong:"教育学、中国语言文学、历史、数学"},
+{cat:"u211", tier:"t211", name:"西北大学", city:"陕西 · 西安", lat:34.254, lng:108.921, strong:"地质资源、考古、化学、经济学、物理"},
+{cat:"u211", tier:"t211", name:"长安大学", city:"陕西 · 西安", lat:34.238, lng:108.900, strong:"交通运输工程、道路桥梁、地质工程、汽车"},
+{cat:"u211", tier:"t211", name:"空军军医大学", city:"陕西 · 西安", lat:34.629, lng:108.980, strong:"基础医学、临床医学、口腔、军事医学", note:"军事院校，招生与体检政审要求特殊。"},
+{cat:"u211", tier:"t211", name:"青海大学", city:"青海 · 西宁", lat:36.623, lng:101.778, strong:"生态学、作物学、畜牧、医学"},
+{cat:"u211", tier:"t211", name:"宁夏大学", city:"宁夏 · 银川", lat:38.496, lng:106.155, strong:"民族学、草学、水利工程、化学"},
+{cat:"u211", tier:"t211", name:"新疆大学", city:"新疆 · 乌鲁木齐", lat:43.793, lng:87.617, strong:"生态学、数学、化学、计算机、地质"},
+{cat:"u211", tier:"t211", name:"石河子大学", city:"新疆 · 石河子", lat:44.319, lng:86.048, strong:"农业工程、作物学、畜牧、医学、化学"}
+];
+
+/* ===== 特色双非 · 新型研究型大学与头部地方强校（非985/211口径，含新晋双一流） ===== */
+const SFE = [
+{cat:"sfe", tier:"tsfe", name:"西湖大学", city:"浙江 · 杭州", lat:30.262, lng:120.070,
+ intake:"综合评价（浙/沪/苏/粤）+ 普通高考（豫/渝等），须高考成绩",
+ diploma:"西湖大学本科毕业证书 + 学士学位",
+ strong:"数学、物理学、化学、生物科学、材料科学与工程、电子信息工程、人工智能、临床医学",
+ note:"社会力量举办、国家重点支持的新型研究型大学；录取后不分专业，后期自主选专业。", url:"https://zh-ugadmissions.westlake.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"南方科技大学", city:"广东 · 深圳", lat:22.593, lng:113.981,
+ intake:"高考成绩 + 综合评价校测（631 模式）",
+ diploma:"南方科技大学本科毕业证书 + 学士学位",
+ strong:"数学、物理学、材料科学与工程、计算机科学与技术、电子信息、金融与商科",
+ note:"新型研究型大学、双一流建设高校；以理工为主，国际化培养。", url:"https://www.sustech.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"上海科技大学", city:"上海 · 浦东张江", lat:31.186, lng:121.580,
+ intake:"高考成绩 + 综合评价（校园日/面试）",
+ diploma:"上海科技大学本科毕业证书 + 学士学位",
+ strong:"计算机科学与技术、材料科学与工程、物理学、生物科学、信息科学与工程",
+ note:"新型研究型大学、双一流建设高校；小而精，科研导向。", url:"https://www.shanghaitech.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"深圳理工大学", city:"广东 · 深圳光明", lat:22.735, lng:113.932,
+ intake:"高考招生（以当年简章为准），大类录取后自主选专业",
+ diploma:"深圳理工大学本科毕业证书 + 学士学位",
+ strong:"计算机、材料、生物技术、神经科学、药学、生物医学工程、合成生物学、集成电路、人工智能",
+ note:"依托中科院深圳先进院；新工科+新医科交叉，专业聚焦战略性新兴产业。", url:"https://gaokao.chsi.com.cn/gkxx/zbzrft/zx/202606/20260616/2293820345.html"},
+{cat:"sfe", tier:"tsfe", name:"宁波东方理工大学", city:"浙江 · 宁波镇海", lat:29.955, lng:121.704,
+ intake:"高考统招（普通类平行志愿，分数优先）；2025 首届仅面向浙江",
+ diploma:"宁波东方理工大学本科毕业证书 + 学士学位",
+ strong:"计算机科学与技术（人工智能）、电子科学与技术（集成电路）、智能制造工程、数理基础科学",
+ note:"民办新型研究型大学，虞仁荣教育基金会举办；计算机大类招生，大一末选专业。", url:"https://admission.eitech.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"福建福耀科技大学", city:"福建 · 福州", lat:26.057, lng:119.197,
+ intake:"高考统招（平行志愿，分数优先），物理+化学必选",
+ diploma:"福耀科技大学本科毕业证书 + 学士学位",
+ strong:"智能制造工程、车辆工程、计算机科学与技术、材料科学与工程",
+ note:"民办公助、非营利公益性高校；前两年通识大类培养，大二末自由选专业。", url:"https://zsc.fyust.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"大湾区大学", city:"广东 · 东莞松山湖", lat:22.940, lng:113.850,
+ intake:"高考大类招生；2025 首届本科，2026 面向粤桂湘鄂豫及港澳",
+ diploma:"大湾区大学本科毕业证书 + 学士学位",
+ strong:"数学与应用数学、物理学、材料科学与工程、计算机、人工智能、通信工程、智能计算、未来机器人、光电信息",
+ note:"高起点、小而精、研究型、国际化新型研究型大学；大一通识，大二自主选专业。", url:"https://www.gbu.edu.cn/enrollment.html"},
+{cat:"sfe", tier:"tsfe", name:"深圳大学", city:"广东 · 深圳", lat:22.535, lng:113.933,
+ intake:"高考统招（普通批次）",
+ diploma:"深圳大学本科毕业证书 + 学士学位",
+ strong:"计算机科学与技术、电子信息工程、光学工程、建筑学、金融学、土木工程、新闻传播",
+ note:"头部地方公办强校，地处深圳，就业与升学认可度高。", url:"https://www.szu.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"浙江工业大学", city:"浙江 · 杭州", lat:30.275, lng:120.185,
+ intake:"高考统招（普通批次）",
+ diploma:"浙江工业大学本科毕业证书 + 学士学位",
+ strong:"化学工程与技术、机械工程、材料科学与工程、计算机、药学、环境",
+ note:"浙江省属头部高校、双一流建设学科高校。", url:"https://www.zjut.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"杭州电子科技大学", city:"浙江 · 杭州", lat:30.323, lng:120.351,
+ intake:"高考统招（普通批次）",
+ diploma:"杭州电子科技大学本科毕业证书 + 学士学位",
+ strong:"电子信息工程、计算机科学与技术、通信工程、自动化、网络空间安全、集成电路",
+ note:"电子信息特色强校，IT 行业认可度高。", url:"https://www.hdu.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"江苏大学", city:"江苏 · 镇江", lat:32.203, lng:119.513,
+ intake:"高考统招（普通批次）",
+ diploma:"江苏大学本科毕业证书 + 学士学位",
+ strong:"农业工程、机械工程、流体机械、车辆工程、食品科学、材料",
+ note:"省属综合性强校，农机与流体机械传统优势突出。", url:"https://www.ujs.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"南京审计大学", city:"江苏 · 南京", lat:32.056, lng:118.732,
+ intake:"高考统招（普通批次）",
+ diploma:"南京审计大学本科毕业证书 + 学士学位",
+ strong:"审计学、会计学、金融学、财务管理、国际商务",
+ note:"国内审计特色名校，财经审计方向认可度高。", url:"https://www.nau.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"广州大学", city:"广东 · 广州", lat:23.056, lng:113.360,
+ intake:"高考统招（普通批次）",
+ diploma:"广州大学本科毕业证书 + 学士学位",
+ strong:"土木工程、建筑学、数学、网络与新媒体、土木水利、计算机",
+ note:"广州市属综合性强校，土木建筑与传媒见长。", url:"https://www.gzhu.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"南京邮电大学", city:"江苏 · 南京", lat:32.063, lng:118.766,
+ intake:"高考统招（普通批次）",
+ diploma:"南京邮电大学本科毕业证书 + 学士学位",
+ strong:"电子科学与技术、信息与通信工程、计算机、通信工程、集成电路、自动化",
+ note:"双一流建设学科高校，信息通信行业特色突出。", url:"https://www.njupt.edu.cn"},
+{cat:"sfe", tier:"tsfe", name:"宁波大学", city:"浙江 · 宁波", lat:29.869, lng:121.623,
+ intake:"高考统招（普通批次）",
+ diploma:"宁波大学本科毕业证书 + 学士学位",
+ strong:"水产、力学、信息与通信工程、海洋科学、机械、临床医学",
+ note:"双一流建设学科高校，海洋与水产特色鲜明。", url:"https://www.nbu.edu.cn"}
+];
+
+/* 合并全部条目 */
+const ALL = DATA.concat(UNIS).concat(SFE);
+
+/* ===================== 高德地图初始化 ===================== */
+const AMAP_KEY = "6de1ccfa1b090f873830efd26e3b45bb";
+let active = new Set(Object.keys(CATS));
+let map, infoWindow, markers = [];
+
+/* 身份 → 可报考分类映射 */
+const IDENTITY = {
+  gaokao:  {label:"内地户籍·参加高考", cats:["c1","c2","u985","u211","sfe","hk","mo"]},
+  intl:    {label:"内地户籍·国际课程·不高考", cats:["c3","hk","mo"]},
+  hmt:     {label:"港澳台身份/华侨", cats:["lh","u985","u211","hk","mo"]}
+};
+let currentIdentity = null;
+
+/* 条目归属的类别 */
+function groupsOf(d){ return [d.cat]; }
+function visible(d){
+  if(currentIdentity && !IDENTITY[currentIdentity].cats.includes(d.cat)) return false;
+  /* 国际课程不高考身份：港澳台点位仅显示明确开设国际课程/非联招通道者 */
+  if(currentIdentity==="intl" && ["hk","mo","tw"].includes(d.cat) && !d.intlOk) return false;
+  return groupsOf(d).some(g => active.has(g));
+}
+
+/* 同城点位轻微散开，避免完全重叠 */
+(function jitter(){
+  const byCity = {};
+  ALL.forEach(d=>{ (byCity[d.city]=byCity[d.city]||[]).push(d); });
+  Object.values(byCity).forEach(list=>{
+    const n=list.length;
+    list.forEach((d,idx)=>{
+      const col=idx%3, row=Math.floor(idx/3)%2;
+      d.lng = d.lng + (col-1)*0.014;
+      d.lat = d.lat + (row?0.011:-0.011);
+    });
+  });
+})();
+
+function tierBadge(tier){
+  if(!tier || !TIER[tier]) return "";
+  const t = TIER[tier];
+  return `<span class="tier ${t.cls}">${t.text}</span>`;
+}
+
+/* 港澳台点位录取方式说明（本科 / 硕博是否需要高考） */
+const REGION_NOTE = {
+  hk:"本科：两条通道——①内地本科生计划须提交高考成绩（港中文等可走统招志愿）；②国际/非联招通道接受 IB/A-Level/AP 等国际课程成绩，不强制高考；硕博：申请制，不强制高考。",
+  mo:"本科：公立（澳大/澳理工/旅游大学）须提交高考成绩；澳科大另设持国际课程成绩内地生直接入学通道；城大须高考；硕博：申请制，不强制高考。",
+  tw:"本科：陆生联招会统一申请，须提交高考成绩（国际课程仅作补充材料，不能替代高考，限指定户籍省市）；硕博：申请制，不强制高考。"
+};
+function popupHtml(d){
+  const intake = d.intake || "参加普通高考，按所在省批次填报志愿";
+  const diploma = d.diploma || "本校本科毕业证书 + 学士学位";
+  const regionNote = REGION_NOTE[d.cat] || "";
+  return `<div class="pop">
+    <h3>${d.name}${tierBadge(d.tier)}</h3>
+    <div class="row"><b>地区：</b>${d.city}</div>
+    ${d.partner?`<div class="row"><b>合作方：</b>${d.partner}</div>`:''}
+    <div class="row"><b>招生：</b>${intake}</div>
+    ${regionNote?`<div class="row"><b>录取说明：</b>${regionNote}</div>`:''}
+    ${d.intlOk?`<div class="row"><b>国际课程通道：</b>接受 IB/A-Level/AP/SAT/OSSD 等国际课程成绩申请，不强制高考（非联招/国际生通道，名额与门槛以当年简章为准）。</div>`:''}
+    <div class="row"><b>文凭：</b>${diploma}</div>
+    ${d.fee?`<div class="row"><b>学费：</b>${d.fee}</div>`:''}
+    ${d.scholar?`<div class="row"><b>奖学金：</b>${d.scholar}</div>`:''}
+    ${d.strong?`<div class="row"><b>强势/代表专业：</b>${d.strong}</div>`:''}
+    ${d.note?`<div class="row"><b>备注：</b>${d.note}</div>`:''}
+    ${d.url?`<div class="row"><b>官网：</b><a href="${d.url}" target="_blank">${d.url}</a></div>`:''}
+  </div>`;
+}
+
+AMapLoader.load({
+  key: AMAP_KEY,
+  version: "2.0",
+  plugins: ["AMap.Scale","AMap.ToolBar"]
+}).then(AMap=>{
+  map = new AMap.Map('map', {
+    zoom: 5,
+    center: [112.0, 31.0],
+    viewMode: "2D",
+    mapStyle: "amap://styles/dark",
+    resizeEnable: true
+  });
+  map.addControl(new AMap.Scale());
+  map.addControl(new AMap.ToolBar({position:"RB"}));
+  infoWindow = new AMap.InfoWindow({isCustom:true, offset:[0,-16], closeWhenClickMap:true, anchor:"bottom-center"});
+
+  ALL.forEach((d,i)=>{
+    const c = CATS[d.cat];
+    const marker = new AMap.Marker({
+      position: [d.lng, d.lat],
+      anchor: "center",
+      content: `<div class="amap-marker-dot" style="background:${c.hex}"></div>`,
+      title: d.name
+    });
+    marker.on("click", ()=>{
+      infoWindow.setContent(popupHtml(d));
+      infoWindow.open(map, [d.lng, d.lat]);
+    });
+    marker.setMap(map);
+    markers.push(marker);
+  });
+
+  render();
+}).catch(err=>{
+  document.getElementById('map').innerHTML = `<div style="padding:20px;color:#9a3412">高德地图加载失败，请检查 Key / 安全密钥配置或网络。<br><small>${err&&err.message?err.message:err}</small></div>`;
+});
+
+/* 筛选按钮（单选：点击某分类仅显示该类，未选中的不显示；再次点击已选分类可清空） */
+const toolbar = document.getElementById('toolbar');
+const buttons = {};
+GROUPS.forEach(g=>{
+  const row = document.createElement('div');
+  row.className='filter-group';
+  const lab = document.createElement('span');
+  lab.className='group-label';
+  lab.textContent=g.title;
+  row.appendChild(lab);
+  g.keys.forEach(key=>{
+    const c=CATS[key];
+    const b = document.createElement('button');
+    b.className='filter active';
+    b.innerHTML=`<span class="dot" style="background:${c.hex}"></span><span>${c.label}</span>`;
+    b.onclick=()=>{
+      if(active.size===1 && active.has(key)){ active.clear(); }
+      else { active = new Set([key]); }
+      syncButtons();
+      render();
+    };
+    buttons[key]=b;
+    row.appendChild(b);
+  });
+  toolbar.appendChild(row);
+});
+function syncButtons(){
+  Object.entries(buttons).forEach(([key,b])=>{
+    const on=active.has(key);
+    b.classList.toggle('active',on);
+    b.classList.toggle('off',!on);
+    const dis = currentIdentity && !IDENTITY[currentIdentity].cats.includes(key);
+    b.classList.toggle('disabled',!!dis);
+  });
+}
+
+/* 身份卡片联动：点击身份 → 仅保留可报考分类亮起可点，其余置灰禁用 */
+function applyIdentity(id){
+  currentIdentity = (currentIdentity===id) ? null : id;
+  if(currentIdentity){ active = new Set(IDENTITY[currentIdentity].cats); }
+  else{ active = new Set(Object.keys(CATS)); }
+  document.querySelectorAll('.path').forEach(p=>p.classList.toggle('sel', p.dataset.id===currentIdentity));
+  syncButtons();
+  render();
+}
+document.querySelectorAll('.path').forEach(p=>{ p.onclick=()=>applyIdentity(p.dataset.id); });
+
+/* 列表 */
+const list = document.getElementById('list');
+function render(){
+  if(!map) return;
+  list.innerHTML='';
+  let n=0;
+  ALL.forEach((d,i)=>{
+    const show = visible(d);
+    markers[i].setMap(show ? map : null);
+    if(!show) return;
+    n++;
+    const c=CATS[d.cat];
+    const el=document.createElement('div');
+    el.className='item';
+    el.innerHTML=`
+      <div class="top">
+        <span class="name">${d.name}${tierBadge(d.tier)}</span>
+        <span class="cat" style="background:${c.hex}">${c.label.split(' · ')[0]}</span>
+      </div>
+      <div class="city">${d.city}</div>
+      ${d.partner?`<div class="meta"><b>合作方：</b>${d.partner}</div>`:''}
+      <div class="meta"><b>招生：</b>${d.intake||"参加普通高考，按所在省批次填报志愿"}</div>
+      <div class="meta"><b>文凭：</b>${d.diploma||"本校本科毕业证书 + 学士学位"}</div>
+      ${d.strong?`<div class="meta"><b>强势/代表专业：</b>${d.strong}</div>`:''}`;
+    el.onclick=()=>{
+      map.setZoomAndCenter(11, [d.lng, d.lat]);
+      infoWindow.setContent(popupHtml(d));
+      infoWindow.open(map, [d.lng, d.lat]);
+    };
+    list.appendChild(el);
+  });
+  const cnt=document.createElement('div');
+  cnt.className='count';cnt.textContent=`共 ${n} 个条目`;
+  list.appendChild(cnt);
+}
+</script>
+</body>
+</html>

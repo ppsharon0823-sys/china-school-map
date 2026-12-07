@@ -1,0 +1,3962 @@
+{
+"安徽财经大学": {
+"min": 557,
+"max": 557,
+"plus": false,
+"groups": 1
+},
+"安徽大学": {
+"min": 595,
+"max": 615,
+"plus": false,
+"groups": 3
+},
+"安徽工业大学": {
+"min": 545,
+"max": 545,
+"plus": false,
+"groups": 1
+},
+"安徽建筑大学": {
+"min": 495,
+"max": 500,
+"plus": false,
+"groups": 3
+},
+"安徽科技工程大学": {
+"min": 496,
+"max": 505,
+"plus": false,
+"groups": 4
+},
+"安徽理工大学": {
+"min": 516,
+"max": 543,
+"plus": false,
+"groups": 4
+},
+"安徽农业大学": {
+"min": 505,
+"max": 511,
+"plus": false,
+"groups": 2
+},
+"安徽师范大学": {
+"min": 541,
+"max": 553,
+"plus": false,
+"groups": 2
+},
+"安徽医科大学": {
+"min": 529,
+"max": 529,
+"plus": false,
+"groups": 1
+},
+"安顺学院": {
+"min": 491,
+"max": 513,
+"plus": false,
+"groups": 6
+},
+"安阳工学院": {
+"min": 485,
+"max": 488,
+"plus": false,
+"groups": 2
+},
+"安阳师范学院": {
+"min": 497,
+"max": 518,
+"plus": false,
+"groups": 2
+},
+"鞍山师范学院": {
+"min": 493,
+"max": 507,
+"plus": false,
+"groups": 4
+},
+"白城师范学院": {
+"min": 489,
+"max": 501,
+"plus": false,
+"groups": 5
+},
+"蚌埠学院": {
+"min": 492,
+"max": 492,
+"plus": false,
+"groups": 1
+},
+"宝鸡文理学院": {
+"min": 491,
+"max": 499,
+"plus": false,
+"groups": 2
+},
+"保定学院": {
+"min": 502,
+"max": 510,
+"plus": false,
+"groups": 3
+},
+"北方工业大学": {
+"min": 574,
+"max": 601,
+"plus": false,
+"groups": 4
+},
+"北方民族大学": {
+"min": 507,
+"max": 521,
+"plus": false,
+"groups": 3
+},
+"北华大学": {
+"min": 497,
+"max": 542,
+"plus": false,
+"groups": 12
+},
+"北华航天工业学院": {
+"min": 516,
+"max": 530,
+"plus": false,
+"groups": 3
+},
+"北京大学": {
+"min": 665,
+"max": 665,
+"plus": true,
+"groups": 2
+},
+"北京大学医学部": {
+"min": 661,
+"max": 665,
+"plus": true,
+"groups": 3
+},
+"北京第二外国语学院": {
+"min": 580,
+"max": 584,
+"plus": false,
+"groups": 3
+},
+"北京电影学院": {
+"min": 588,
+"max": 621,
+"plus": false,
+"groups": 5
+},
+"北京工商大学": {
+"min": 558,
+"max": 586,
+"plus": false,
+"groups": 2
+},
+"北京工业大学": {
+"min": 614,
+"max": 629,
+"plus": false,
+"groups": 2
+},
+"北京航空航天大学": {
+"min": 639,
+"max": 665,
+"plus": true,
+"groups": 5
+},
+"北京化工大学": {
+"min": 602,
+"max": 629,
+"plus": false,
+"groups": 6
+},
+"北京建筑大学": {
+"min": 557,
+"max": 581,
+"plus": false,
+"groups": 2
+},
+"北京交通大学": {
+"min": 614,
+"max": 645,
+"plus": false,
+"groups": 8
+},
+"北京交通大学(威海校区)": {
+"min": 599,
+"max": 606,
+"plus": false,
+"groups": 2
+},
+"北京科技大学": {
+"min": 615,
+"max": 640,
+"plus": false,
+"groups": 7
+},
+"北京理工大学": {
+"min": 625,
+"max": 665,
+"plus": true,
+"groups": 4
+},
+"北京联合大学": {
+"min": 524,
+"max": 574,
+"plus": false,
+"groups": 10
+},
+"北京林业大学": {
+"min": 133,
+"max": 616,
+"plus": false,
+"groups": 11
+},
+"北京农学院": {
+"min": 506,
+"max": 528,
+"plus": false,
+"groups": 2
+},
+"北京师范大学": {
+"min": 643,
+"max": 656,
+"plus": false,
+"groups": 3
+},
+"北师香港浸会大学": {
+"min": 567,
+"max": 577,
+"plus": false,
+"groups": 3
+},
+"北京石油化工学院": {
+"min": 550,
+"max": 562,
+"plus": false,
+"groups": 2
+},
+"北京体育大学": {
+"min": 564,
+"max": 612,
+"plus": false,
+"groups": 8
+},
+"北京外国语大学": {
+"min": 606,
+"max": 626,
+"plus": false,
+"groups": 4
+},
+"北京舞蹈学院": {
+"min": 558,
+"max": 558,
+"plus": false,
+"groups": 1
+},
+"北京物资学院": {
+"min": 566,
+"max": 569,
+"plus": false,
+"groups": 2
+},
+"北京协和医学院": {
+"min": 615,
+"max": 615,
+"plus": false,
+"groups": 1
+},
+"北京信息科技大学": {
+"min": 581,
+"max": 606,
+"plus": false,
+"groups": 4
+},
+"北京印刷学院": {
+"min": 559,
+"max": 566,
+"plus": false,
+"groups": 2
+},
+"北京邮电大学": {
+"min": 619,
+"max": 659,
+"plus": false,
+"groups": 5
+},
+"北京语言大学": {
+"min": 499,
+"max": 593,
+"plus": false,
+"groups": 7
+},
+"北京中医药大学": {
+"min": 596,
+"max": 637,
+"plus": false,
+"groups": 3
+},
+"山东航空学院": {
+"min": 510,
+"max": 530,
+"plus": false,
+"groups": 3
+},
+"山东医药大学": {
+"min": 523,
+"max": 556,
+"plus": false,
+"groups": 2
+},
+"渤海大学": {
+"min": 509,
+"max": 510,
+"plus": false,
+"groups": 2
+},
+"沧州师范学院": {
+"min": 504,
+"max": 510,
+"plus": false,
+"groups": 3
+},
+"昌吉学院": {
+"min": 486,
+"max": 488,
+"plus": false,
+"groups": 2
+},
+"长安大学": {
+"min": 596,
+"max": 613,
+"plus": false,
+"groups": 7
+},
+"长春大学": {
+"min": 499,
+"max": 537,
+"plus": false,
+"groups": 10
+},
+"长春工程学院": {
+"min": 484,
+"max": 497,
+"plus": false,
+"groups": 3
+},
+"长春工业大学": {
+"min": 507,
+"max": 546,
+"plus": false,
+"groups": 10
+},
+"长春理工大学": {
+"min": 531,
+"max": 590,
+"plus": false,
+"groups": 4
+},
+"长春师范大学": {
+"min": 509,
+"max": 533,
+"plus": false,
+"groups": 2
+},
+"长春中医药大学": {
+"min": 495,
+"max": 557,
+"plus": false,
+"groups": 4
+},
+"长江大学": {
+"min": 493,
+"max": 594,
+"plus": false,
+"groups": 11
+},
+"长沙理工大学": {
+"min": 530,
+"max": 605,
+"plus": false,
+"groups": 5
+},
+"长沙学院": {
+"min": 507,
+"max": 519,
+"plus": false,
+"groups": 2
+},
+"长治学院": {
+"min": 496,
+"max": 511,
+"plus": false,
+"groups": 6
+},
+"长治医学院": {
+"min": 496,
+"max": 544,
+"plus": false,
+"groups": 7
+},
+"苏州工学院": {
+"min": 525,
+"max": 531,
+"plus": false,
+"groups": 2
+},
+"常州大学": {
+"min": 529,
+"max": 545,
+"plus": false,
+"groups": 2
+},
+"常州工学院": {
+"min": 542,
+"max": 542,
+"plus": false,
+"groups": 1
+},
+"成都理工大学": {
+"min": 564,
+"max": 578,
+"plus": false,
+"groups": 3
+},
+"成都体育学院": {
+"min": 531,
+"max": 550,
+"plus": false,
+"groups": 2
+},
+"成都信息工程大学": {
+"min": 539,
+"max": 582,
+"plus": false,
+"groups": 3
+},
+"成都大学": {
+"min": 537,
+"max": 574,
+"plus": false,
+"groups": 6
+},
+"成都医学院": {
+"min": 518,
+"max": 528,
+"plus": false,
+"groups": 2
+},
+"成都中医药大学": {
+"min": 504,
+"max": 623,
+"plus": false,
+"groups": 6
+},
+"承德医学院": {
+"min": 505,
+"max": 554,
+"plus": false,
+"groups": 4
+},
+"重庆大学": {
+"min": 602,
+"max": 642,
+"plus": false,
+"groups": 5
+},
+"重庆工商大学": {
+"min": 546,
+"max": 546,
+"plus": false,
+"groups": 1
+},
+"重庆交通大学": {
+"min": 532,
+"max": 539,
+"plus": false,
+"groups": 2
+},
+"重庆科技大学": {
+"min": 544,
+"max": 544,
+"plus": false,
+"groups": 1
+},
+"重庆理工大学": {
+"min": 314,
+"max": 588,
+"plus": false,
+"groups": 3
+},
+"重庆师范大学": {
+"min": 536,
+"max": 542,
+"plus": false,
+"groups": 3
+},
+"重庆医科大学": {
+"min": 536,
+"max": 578,
+"plus": false,
+"groups": 4
+},
+"重庆邮电大学": {
+"min": 602,
+"max": 602,
+"plus": false,
+"groups": 1
+},
+"楚雄师范学院": {
+"min": 487,
+"max": 491,
+"plus": false,
+"groups": 3
+},
+"大理大学": {
+"min": 503,
+"max": 542,
+"plus": false,
+"groups": 2
+},
+"大连大学": {
+"min": 489,
+"max": 527,
+"plus": false,
+"groups": 5
+},
+"大连工业大学": {
+"min": 492,
+"max": 552,
+"plus": false,
+"groups": 11
+},
+"大连海事大学": {
+"min": 595,
+"max": 613,
+"plus": false,
+"groups": 5
+},
+"大连海洋大学": {
+"min": 510,
+"max": 510,
+"plus": false,
+"groups": 2
+},
+"大连交通大学": {
+"min": 517,
+"max": 579,
+"plus": false,
+"groups": 8
+},
+"大连理工大学": {
+"min": 621,
+"max": 643,
+"plus": false,
+"groups": 3
+},
+"大连理工大学(盘锦校区)": {
+"min": 601,
+"max": 621,
+"plus": false,
+"groups": 4
+},
+"大连民族大学": {
+"min": 468,
+"max": 547,
+"plus": false,
+"groups": 4
+},
+"大连医科大学": {
+"min": 621,
+"max": 621,
+"plus": false,
+"groups": 1
+},
+"大庆师范学院": {
+"min": 482,
+"max": 512,
+"plus": false,
+"groups": 6
+},
+"德州学院": {
+"min": 499,
+"max": 505,
+"plus": false,
+"groups": 2
+},
+"电子科技大学": {
+"min": 648,
+"max": 648,
+"plus": false,
+"groups": 1
+},
+"电子科技大学(沙河校区)": {
+"min": 632,
+"max": 644,
+"plus": false,
+"groups": 3
+},
+"东北财经大学": {
+"min": 579,
+"max": 616,
+"plus": false,
+"groups": 8
+},
+"东北大学": {
+"min": 616,
+"max": 628,
+"plus": false,
+"groups": 3
+},
+"东北大学秦皇岛分校": {
+"min": 612,
+"max": 626,
+"plus": false,
+"groups": 5
+},
+"东北电力大学": {
+"min": 533,
+"max": 612,
+"plus": false,
+"groups": 5
+},
+"东北林业大学": {
+"min": 407,
+"max": 596,
+"plus": false,
+"groups": 5
+},
+"东北农业大学": {
+"min": 565,
+"max": 588,
+"plus": false,
+"groups": 3
+},
+"东北师范大学": {
+"min": 595,
+"max": 615,
+"plus": false,
+"groups": 5
+},
+"东北石油大学": {
+"min": 533,
+"max": 555,
+"plus": false,
+"groups": 2
+},
+"东华大学": {
+"min": 614,
+"max": 615,
+"plus": false,
+"groups": 3
+},
+"东华理工大学": {
+"min": 500,
+"max": 517,
+"plus": false,
+"groups": 3
+},
+"赣东学院": {
+"min": 491,
+"max": 505,
+"plus": false,
+"groups": 3
+},
+"东南大学": {
+"min": 625,
+"max": 658,
+"plus": false,
+"groups": 2
+},
+"对外经济贸易大学": {
+"min": 616,
+"max": 630,
+"plus": false,
+"groups": 6
+},
+"福建理工大学": {
+"min": 509,
+"max": 511,
+"plus": false,
+"groups": 2
+},
+"福建农林大学": {
+"min": 514,
+"max": 514,
+"plus": false,
+"groups": 1
+},
+"福建师范大学": {
+"min": 503,
+"max": 552,
+"plus": false,
+"groups": 2
+},
+"福建医科大学": {
+"min": 514,
+"max": 594,
+"plus": false,
+"groups": 4
+},
+"福建中医药大学": {
+"min": 526,
+"max": 577,
+"plus": false,
+"groups": 2
+},
+"福州大学": {
+"min": 579,
+"max": 608,
+"plus": false,
+"groups": 3
+},
+"复旦大学": {
+"min": 665,
+"max": 665,
+"plus": true,
+"groups": 2
+},
+"复旦大学医学院": {
+"min": 658,
+"max": 665,
+"plus": true,
+"groups": 2
+},
+"甘肃政法大学": {
+"min": 480,
+"max": 554,
+"plus": false,
+"groups": 3
+},
+"赣南师范大学": {
+"min": 478,
+"max": 544,
+"plus": false,
+"groups": 11
+},
+"赣南医科大学": {
+"min": 512,
+"max": 557,
+"plus": false,
+"groups": 3
+},
+"广东财经大学": {
+"min": 541,
+"max": 553,
+"plus": false,
+"groups": 5
+},
+"广东工业大学": {
+"min": 524,
+"max": 591,
+"plus": false,
+"groups": 5
+},
+"广东海洋大学": {
+"min": 517,
+"max": 527,
+"plus": false,
+"groups": 5
+},
+"广东金融学院": {
+"min": 544,
+"max": 559,
+"plus": false,
+"groups": 4
+},
+"广东石油化工学院": {
+"min": 518,
+"max": 541,
+"plus": false,
+"groups": 3
+},
+"广东药科大学": {
+"min": 514,
+"max": 514,
+"plus": false,
+"groups": 2
+},
+"广东医科大学": {
+"min": 526,
+"max": 551,
+"plus": false,
+"groups": 2
+},
+"广西财经学院": {
+"min": 487,
+"max": 500,
+"plus": false,
+"groups": 2
+},
+"广西大学": {
+"min": 555,
+"max": 555,
+"plus": false,
+"groups": 1
+},
+"广西科技大学": {
+"min": 487,
+"max": 523,
+"plus": false,
+"groups": 6
+},
+"广西科技师范学院": {
+"min": 486,
+"max": 495,
+"plus": false,
+"groups": 3
+},
+"广西民族大学": {
+"min": 485,
+"max": 485,
+"plus": false,
+"groups": 1
+},
+"广西师范大学": {
+"min": 507,
+"max": 520,
+"plus": false,
+"groups": 3
+},
+"南宁师范大学": {
+"min": 490,
+"max": 533,
+"plus": false,
+"groups": 6
+},
+"广西医科大学": {
+"min": 493,
+"max": 612,
+"plus": false,
+"groups": 4
+},
+"广州美术学院": {
+"min": 522,
+"max": 522,
+"plus": false,
+"groups": 1
+},
+"广州中医药大学": {
+"min": 538,
+"max": 599,
+"plus": false,
+"groups": 5
+},
+"贵州财经大学": {
+"min": 483,
+"max": 530,
+"plus": false,
+"groups": 2
+},
+"贵州大学": {
+"min": 568,
+"max": 601,
+"plus": false,
+"groups": 4
+},
+"贵州民族大学": {
+"min": 474,
+"max": 479,
+"plus": false,
+"groups": 2
+},
+"贵州医科大学": {
+"min": 487,
+"max": 576,
+"plus": false,
+"groups": 10
+},
+"桂林电子科技大学": {
+"min": 574,
+"max": 592,
+"plus": false,
+"groups": 2
+},
+"桂林理工大学": {
+"min": 496,
+"max": 522,
+"plus": false,
+"groups": 4
+},
+"哈尔滨工程大学": {
+"min": 586,
+"max": 647,
+"plus": false,
+"groups": 13
+},
+"哈尔滨工业大学": {
+"min": 617,
+"max": 665,
+"plus": true,
+"groups": 5
+},
+"哈尔滨工业大学(威海)": {
+"min": 624,
+"max": 642,
+"plus": false,
+"groups": 3
+},
+"哈尔滨金融学院": {
+"min": 498,
+"max": 509,
+"plus": false,
+"groups": 3
+},
+"哈尔滨理工大学": {
+"min": 511,
+"max": 557,
+"plus": false,
+"groups": 2
+},
+"哈尔滨商业大学": {
+"min": 495,
+"max": 515,
+"plus": false,
+"groups": 6
+},
+"哈尔滨师范大学": {
+"min": 500,
+"max": 564,
+"plus": false,
+"groups": 3
+},
+"哈尔滨学院": {
+"min": 502,
+"max": 512,
+"plus": false,
+"groups": 2
+},
+"哈尔滨医科大学": {
+"min": 511,
+"max": 586,
+"plus": false,
+"groups": 9
+},
+"海南大学": {
+"min": 565,
+"max": 600,
+"plus": false,
+"groups": 7
+},
+"海南热带海洋学院": {
+"min": 494,
+"max": 508,
+"plus": false,
+"groups": 3
+},
+"海南师范大学": {
+"min": 501,
+"max": 550,
+"plus": false,
+"groups": 14
+},
+"海南医科大学": {
+"min": 509,
+"max": 560,
+"plus": false,
+"groups": 3
+},
+"邯郸学院": {
+"min": 495,
+"max": 497,
+"plus": false,
+"groups": 2
+},
+"韩山师范学院": {
+"min": 486,
+"max": 493,
+"plus": false,
+"groups": 2
+},
+"杭州电子科技大学": {
+"min": 570,
+"max": 606,
+"plus": false,
+"groups": 3
+},
+"杭州师范大学": {
+"min": 529,
+"max": 558,
+"plus": false,
+"groups": 2
+},
+"合肥工业大学": {
+"min": 592,
+"max": 610,
+"plus": false,
+"groups": 2
+},
+"合肥工业大学(宣城校区)": {
+"min": 584,
+"max": 619,
+"plus": false,
+"groups": 2
+},
+"合肥大学": {
+"min": 513,
+"max": 553,
+"plus": false,
+"groups": 5
+},
+"河北北方学院": {
+"min": 510,
+"max": 539,
+"plus": false,
+"groups": 5
+},
+"河北大学": {
+"min": 517,
+"max": 564,
+"plus": false,
+"groups": 3
+},
+"河北地质大学": {
+"min": 502,
+"max": 513,
+"plus": false,
+"groups": 2
+},
+"河北工程大学": {
+"min": 486,
+"max": 520,
+"plus": false,
+"groups": 5
+},
+"河北工业大学": {
+"min": 582,
+"max": 623,
+"plus": false,
+"groups": 17
+},
+"河北环境工程学院": {
+"min": 499,
+"max": 507,
+"plus": false,
+"groups": 2
+},
+"河北建筑工程学院": {
+"min": 498,
+"max": 506,
+"plus": false,
+"groups": 3
+},
+"河北金融学院": {
+"min": 489,
+"max": 513,
+"plus": false,
+"groups": 7
+},
+"河北科技大学": {
+"min": 495,
+"max": 556,
+"plus": false,
+"groups": 8
+},
+"河北科技师范学院": {
+"min": 502,
+"max": 504,
+"plus": false,
+"groups": 2
+},
+"河北民族师范学院": {
+"min": 501,
+"max": 700,
+"plus": false,
+"groups": 3
+},
+"河北农业大学": {
+"min": 508,
+"max": 518,
+"plus": false,
+"groups": 2
+},
+"河北师范大学": {
+"min": 510,
+"max": 579,
+"plus": false,
+"groups": 10
+},
+"河北医科大学": {
+"min": 534,
+"max": 568,
+"plus": false,
+"groups": 3
+},
+"河北中医药大学": {
+"min": 522,
+"max": 610,
+"plus": false,
+"groups": 6
+},
+"河海大学": {
+"min": 591,
+"max": 629,
+"plus": false,
+"groups": 5
+},
+"河南财经政法大学": {
+"min": 523,
+"max": 584,
+"plus": false,
+"groups": 5
+},
+"河南财政金融学院": {
+"min": 504,
+"max": 513,
+"plus": false,
+"groups": 3
+},
+"河南城建学院": {
+"min": 486,
+"max": 506,
+"plus": false,
+"groups": 9
+},
+"河南大学": {
+"min": 557,
+"max": 604,
+"plus": false,
+"groups": 6
+},
+"河南工程学院": {
+"min": 496,
+"max": 512,
+"plus": false,
+"groups": 5
+},
+"河南工业大学": {
+"min": 495,
+"max": 549,
+"plus": false,
+"groups": 9
+},
+"河南科技大学": {
+"min": 508,
+"max": 531,
+"plus": false,
+"groups": 4
+},
+"河南科技学院": {
+"min": 488,
+"max": 508,
+"plus": false,
+"groups": 3
+},
+"河南理工大学": {
+"min": 508,
+"max": 567,
+"plus": false,
+"groups": 9
+},
+"河南牧业经济学院": {
+"min": 482,
+"max": 497,
+"plus": false,
+"groups": 2
+},
+"河南农业大学": {
+"min": 499,
+"max": 545,
+"plus": false,
+"groups": 4
+},
+"河南师范大学": {
+"min": 503,
+"max": 531,
+"plus": false,
+"groups": 3
+},
+"河南中医药大学": {
+"min": 515,
+"max": 564,
+"plus": false,
+"groups": 3
+},
+"黑河学院": {
+"min": 485,
+"max": 485,
+"plus": false,
+"groups": 1
+},
+"黑龙江八一农垦大学": {
+"min": 492,
+"max": 510,
+"plus": false,
+"groups": 4
+},
+"黑龙江大学": {
+"min": 508,
+"max": 559,
+"plus": false,
+"groups": 11
+},
+"黑龙江工程学院": {
+"min": 489,
+"max": 493,
+"plus": false,
+"groups": 2
+},
+"黑龙江科技大学": {
+"min": 501,
+"max": 509,
+"plus": false,
+"groups": 2
+},
+"黑龙江中医药大学": {
+"min": 495,
+"max": 562,
+"plus": false,
+"groups": 5
+},
+"衡水学院": {
+"min": 486,
+"max": 514,
+"plus": false,
+"groups": 5
+},
+"衡阳师范学院": {
+"min": 492,
+"max": 518,
+"plus": false,
+"groups": 6
+},
+"红河学院": {
+"min": 489,
+"max": 491,
+"plus": false,
+"groups": 2
+},
+"湖北大学": {
+"min": 538,
+"max": 585,
+"plus": false,
+"groups": 3
+},
+"湖北工程学院": {
+"min": 524,
+"max": 524,
+"plus": false,
+"groups": 1
+},
+"湖北工业大学": {
+"min": 524,
+"max": 578,
+"plus": false,
+"groups": 2
+},
+"湖北经济学院": {
+"min": 515,
+"max": 538,
+"plus": false,
+"groups": 2
+},
+"湖北理工学院": {
+"min": 499,
+"max": 499,
+"plus": false,
+"groups": 1
+},
+"湖北汽车工业学院": {
+"min": 531,
+"max": 531,
+"plus": false,
+"groups": 1
+},
+"湖北师范大学": {
+"min": 493,
+"max": 566,
+"plus": false,
+"groups": 3
+},
+"湖北文理学院": {
+"min": 495,
+"max": 495,
+"plus": false,
+"groups": 1
+},
+"湖北医药学院": {
+"min": 537,
+"max": 537,
+"plus": false,
+"groups": 1
+},
+"湖北中医药大学": {
+"min": 511,
+"max": 570,
+"plus": false,
+"groups": 6
+},
+"湖南财政经济学院": {
+"min": 507,
+"max": 523,
+"plus": false,
+"groups": 3
+},
+"湖南城市学院": {
+"min": 491,
+"max": 498,
+"plus": false,
+"groups": 2
+},
+"湖南大学": {
+"min": 623,
+"max": 634,
+"plus": false,
+"groups": 3
+},
+"湖南工程学院": {
+"min": 485,
+"max": 507,
+"plus": false,
+"groups": 3
+},
+"湖南工学院": {
+"min": 491,
+"max": 491,
+"plus": false,
+"groups": 1
+},
+"湖南工业大学": {
+"min": 527,
+"max": 560,
+"plus": false,
+"groups": 3
+},
+"湖南科技大学": {
+"min": 496,
+"max": 565,
+"plus": false,
+"groups": 6
+},
+"湖南科技学院": {
+"min": 490,
+"max": 508,
+"plus": false,
+"groups": 3
+},
+"湖南理工大学": {
+"min": 510,
+"max": 523,
+"plus": false,
+"groups": 3
+},
+"湖南农业大学": {
+"min": 499,
+"max": 502,
+"plus": false,
+"groups": 2
+},
+"湖南人文科技学院": {
+"min": 497,
+"max": 519,
+"plus": false,
+"groups": 2
+},
+"湖南工商大学": {
+"min": 492,
+"max": 549,
+"plus": false,
+"groups": 5
+},
+"湖南师范大学": {
+"min": 588,
+"max": 610,
+"plus": false,
+"groups": 5
+},
+"湖南文理学院": {
+"min": 486,
+"max": 522,
+"plus": false,
+"groups": 7
+},
+"湖南医药学院": {
+"min": 510,
+"max": 542,
+"plus": false,
+"groups": 3
+},
+"湖南中医药大学": {
+"min": 513,
+"max": 575,
+"plus": false,
+"groups": 6
+},
+"湖州师范大学": {
+"min": 504,
+"max": 519,
+"plus": false,
+"groups": 3
+},
+"华北电力大学(保定)": {
+"min": 596,
+"max": 649,
+"plus": false,
+"groups": 5
+},
+"华北电力大学(北京)": {
+"min": 607,
+"max": 653,
+"plus": false,
+"groups": 5
+},
+"应急管理大学": {
+"min": 517,
+"max": 546,
+"plus": false,
+"groups": 6
+},
+"华北理工大学": {
+"min": 499,
+"max": 939,
+"plus": false,
+"groups": 14
+},
+"华北水利水电大学": {
+"min": 500,
+"max": 526,
+"plus": false,
+"groups": 4
+},
+"华东交通大学": {
+"min": 513,
+"max": 556,
+"plus": false,
+"groups": 4
+},
+"华东理工大学": {
+"min": 608,
+"max": 620,
+"plus": false,
+"groups": 2
+},
+"华东师范大学": {
+"min": 631,
+"max": 641,
+"plus": false,
+"groups": 3
+},
+"华东政法大学": {
+"min": 617,
+"max": 628,
+"plus": false,
+"groups": 2
+},
+"华南理工大学": {
+"min": 639,
+"max": 639,
+"plus": false,
+"groups": 1
+},
+"华南农业大学": {
+"min": 561,
+"max": 561,
+"plus": false,
+"groups": 1
+},
+"华南师范大学": {
+"min": 608,
+"max": 618,
+"plus": false,
+"groups": 2
+},
+"华侨大学": {
+"min": 541,
+"max": 553,
+"plus": false,
+"groups": 3
+},
+"华中科技大学": {
+"min": 628,
+"max": 658,
+"plus": false,
+"groups": 4
+},
+"华中农业大学": {
+"min": 567,
+"max": 607,
+"plus": false,
+"groups": 6
+},
+"华中师范大学": {
+"min": 609,
+"max": 617,
+"plus": false,
+"groups": 5
+},
+"怀化学院": {
+"min": 494,
+"max": 498,
+"plus": false,
+"groups": 2
+},
+"淮北师范大学": {
+"min": 494,
+"max": 516,
+"plus": false,
+"groups": 4
+},
+"江苏海洋大学": {
+"min": 511,
+"max": 516,
+"plus": false,
+"groups": 2
+},
+"惠州学院": {
+"min": 495,
+"max": 512,
+"plus": false,
+"groups": 3
+},
+"吉林财经大学": {
+"min": 512,
+"max": 555,
+"plus": false,
+"groups": 10
+},
+"吉林大学": {
+"min": 622,
+"max": 638,
+"plus": false,
+"groups": 14
+},
+"吉林工程技术师范学院": {
+"min": 491,
+"max": 498,
+"plus": false,
+"groups": 2
+},
+"吉林工商学院": {
+"min": 502,
+"max": 509,
+"plus": false,
+"groups": 4
+},
+"吉林建筑大学": {
+"min": 484,
+"max": 503,
+"plus": false,
+"groups": 6
+},
+"吉林警察学院": {
+"min": 507,
+"max": 507,
+"plus": false,
+"groups": 1
+},
+"吉林农业大学": {
+"min": 486,
+"max": 516,
+"plus": false,
+"groups": 3
+},
+"吉林农业科技学院": {
+"min": 497,
+"max": 501,
+"plus": false,
+"groups": 2
+},
+"吉林师范大学": {
+"min": 487,
+"max": 567,
+"plus": false,
+"groups": 10
+},
+"吉林医药学院": {
+"min": 508,
+"max": 508,
+"plus": false,
+"groups": 1
+},
+"吉首大学": {
+"min": 503,
+"max": 507,
+"plus": false,
+"groups": 2
+},
+"集美大学": {
+"min": 538,
+"max": 566,
+"plus": false,
+"groups": 3
+},
+"济南大学": {
+"min": 518,
+"max": 536,
+"plus": false,
+"groups": 3
+},
+"济宁学院": {
+"min": 501,
+"max": 515,
+"plus": false,
+"groups": 4
+},
+"济宁医学院": {
+"min": 523,
+"max": 534,
+"plus": false,
+"groups": 2
+},
+"暨南大学": {
+"min": 600,
+"max": 616,
+"plus": false,
+"groups": 7
+},
+"佳木斯大学": {
+"min": 495,
+"max": 500,
+"plus": false,
+"groups": 2
+},
+"嘉兴大学": {
+"min": 535,
+"max": 535,
+"plus": false,
+"groups": 1
+},
+"江南大学": {
+"min": 586,
+"max": 624,
+"plus": false,
+"groups": 23
+},
+"江苏大学": {
+"min": 552,
+"max": 571,
+"plus": false,
+"groups": 3
+},
+"江苏科技大学": {
+"min": 525,
+"max": 574,
+"plus": false,
+"groups": 5
+},
+"江苏师范大学": {
+"min": 549,
+"max": 570,
+"plus": false,
+"groups": 2
+},
+"江西财经大学": {
+"min": 537,
+"max": 593,
+"plus": false,
+"groups": 7
+},
+"江西科技师范大学": {
+"min": 501,
+"max": 509,
+"plus": false,
+"groups": 3
+},
+"江西理工大学": {
+"min": 493,
+"max": 522,
+"plus": false,
+"groups": 4
+},
+"赣南科技学院": {
+"min": 491,
+"max": 503,
+"plus": false,
+"groups": 3
+},
+"江西农业大学": {
+"min": 495,
+"max": 524,
+"plus": false,
+"groups": 6
+},
+"江西师范大学": {
+"min": 561,
+"max": 583,
+"plus": false,
+"groups": 5
+},
+"江西中医药大学": {
+"min": 516,
+"max": 582,
+"plus": false,
+"groups": 3
+},
+"南昌医学院": {
+"min": 497,
+"max": 563,
+"plus": false,
+"groups": 9
+},
+"陆军工程大学": {
+"min": 572,
+"max": 574,
+"plus": false,
+"groups": 2
+},
+"金陵科技学院": {
+"min": 519,
+"max": 523,
+"plus": false,
+"groups": 2
+},
+"锦州医科大学": {
+"min": 506,
+"max": 535,
+"plus": false,
+"groups": 2
+},
+"晋中学院": {
+"min": 489,
+"max": 494,
+"plus": false,
+"groups": 2
+},
+"井冈山大学": {
+"min": 494,
+"max": 515,
+"plus": false,
+"groups": 7
+},
+"景德镇陶瓷大学": {
+"min": 512,
+"max": 512,
+"plus": false,
+"groups": 1
+},
+"九江学院": {
+"min": 494,
+"max": 500,
+"plus": false,
+"groups": 2
+},
+"喀什大学": {
+"min": 484,
+"max": 504,
+"plus": false,
+"groups": 7
+},
+"凯里学院": {
+"min": 485,
+"max": 485,
+"plus": false,
+"groups": 1
+},
+"昆明理工大学": {
+"min": 502,
+"max": 578,
+"plus": false,
+"groups": 9
+},
+"昆明学院": {
+"min": 485,
+"max": 516,
+"plus": false,
+"groups": 7
+},
+"昆明医科大学": {
+"min": 518,
+"max": 534,
+"plus": false,
+"groups": 2
+},
+"兰州财经大学": {
+"min": 494,
+"max": 499,
+"plus": false,
+"groups": 2
+},
+"兰州城市学院": {
+"min": 492,
+"max": 492,
+"plus": false,
+"groups": 1
+},
+"兰州大学": {
+"min": 599,
+"max": 627,
+"plus": false,
+"groups": 11
+},
+"兰州工业学院": {
+"min": 492,
+"max": 501,
+"plus": false,
+"groups": 2
+},
+"兰州交通大学": {
+"min": 512,
+"max": 607,
+"plus": false,
+"groups": 3
+},
+"兰州理工大学": {
+"min": 495,
+"max": 515,
+"plus": false,
+"groups": 2
+},
+"廊坊师范学院": {
+"min": 500,
+"max": 505,
+"plus": false,
+"groups": 2
+},
+"乐山师范学院": {
+"min": 495,
+"max": 495,
+"plus": false,
+"groups": 1
+},
+"辽宁大学": {
+"min": 585,
+"max": 597,
+"plus": false,
+"groups": 9
+},
+"辽宁工程技术大学": {
+"min": 481,
+"max": 506,
+"plus": false,
+"groups": 3
+},
+"辽宁科技大学": {
+"min": 496,
+"max": 512,
+"plus": false,
+"groups": 6
+},
+"辽宁师范大学": {
+"min": 508,
+"max": 508,
+"plus": false,
+"groups": 1
+},
+"辽宁石油化工大学": {
+"min": 526,
+"max": 555,
+"plus": false,
+"groups": 2
+},
+"辽宁中医药大学": {
+"min": 539,
+"max": 574,
+"plus": false,
+"groups": 2
+},
+"聊城大学": {
+"min": 498,
+"max": 526,
+"plus": false,
+"groups": 4
+},
+"临沂大学": {
+"min": 507,
+"max": 553,
+"plus": false,
+"groups": 5
+},
+"岭南师范学院": {
+"min": 493,
+"max": 514,
+"plus": false,
+"groups": 5
+},
+"鲁东大学": {
+"min": 496,
+"max": 556,
+"plus": false,
+"groups": 3
+},
+"吕梁学院": {
+"min": 487,
+"max": 522,
+"plus": false,
+"groups": 8
+},
+"洛阳理工学院": {
+"min": 502,
+"max": 505,
+"plus": false,
+"groups": 2
+},
+"洛阳师范学院": {
+"min": 494,
+"max": 517,
+"plus": false,
+"groups": 2
+},
+"闽江大学": {
+"min": 514,
+"max": 527,
+"plus": false,
+"groups": 3
+},
+"牡丹江师范学院": {
+"min": 488,
+"max": 505,
+"plus": false,
+"groups": 4
+},
+"牡丹江医科大学": {
+"min": 497,
+"max": 520,
+"plus": false,
+"groups": 3
+},
+"内蒙古财经大学": {
+"min": 509,
+"max": 527,
+"plus": false,
+"groups": 3
+},
+"内蒙古大学": {
+"min": 582,
+"max": 605,
+"plus": false,
+"groups": 10
+},
+"内蒙古工业大学": {
+"min": 491,
+"max": 555,
+"plus": false,
+"groups": 12
+},
+"内蒙古科技大学": {
+"min": 489,
+"max": 523,
+"plus": false,
+"groups": 7
+},
+"内蒙古民族大学": {
+"min": 488,
+"max": 530,
+"plus": false,
+"groups": 10
+},
+"内蒙古农业大学": {
+"min": 489,
+"max": 503,
+"plus": false,
+"groups": 11
+},
+"内蒙古师范大学": {
+"min": 487,
+"max": 545,
+"plus": false,
+"groups": 6
+},
+"内蒙古医科大学": {
+"min": 496,
+"max": 568,
+"plus": false,
+"groups": 11
+},
+"内蒙古艺术学院": {
+"min": 494,
+"max": 494,
+"plus": false,
+"groups": 1
+},
+"南昌大学": {
+"min": 573,
+"max": 602,
+"plus": false,
+"groups": 9
+},
+"江西水利电力大学": {
+"min": 485,
+"max": 529,
+"plus": false,
+"groups": 3
+},
+"南昌航空大学": {
+"min": 522,
+"max": 574,
+"plus": false,
+"groups": 4
+},
+"南昌师范学院": {
+"min": 492,
+"max": 492,
+"plus": false,
+"groups": 2
+},
+"南方医科大学": {
+"min": 558,
+"max": 643,
+"plus": false,
+"groups": 3
+},
+"南华大学": {
+"min": 485,
+"max": 522,
+"plus": false,
+"groups": 3
+},
+"南京财经大学": {
+"min": 567,
+"max": 571,
+"plus": false,
+"groups": 3
+},
+"南京大学": {
+"min": 645,
+"max": 665,
+"plus": true,
+"groups": 2
+},
+"南京工程学院": {
+"min": 559,
+"max": 586,
+"plus": false,
+"groups": 2
+},
+"南京工业大学": {
+"min": 565,
+"max": 585,
+"plus": false,
+"groups": 3
+},
+"南京航空航天大学": {
+"min": 603,
+"max": 644,
+"plus": false,
+"groups": 5
+},
+"南京理工大学": {
+"min": 609,
+"max": 637,
+"plus": false,
+"groups": 5
+},
+"南京林业大学": {
+"min": 573,
+"max": 591,
+"plus": false,
+"groups": 4
+},
+"南京农业大学": {
+"min": 584,
+"max": 611,
+"plus": false,
+"groups": 4
+},
+"南京审计大学": {
+"min": 578,
+"max": 594,
+"plus": false,
+"groups": 4
+},
+"南京师范大学": {
+"min": 600,
+"max": 615,
+"plus": false,
+"groups": 6
+},
+"南京特殊教育师范学院": {
+"min": 519,
+"max": 523,
+"plus": false,
+"groups": 2
+},
+"南京信息工程大学": {
+"min": 572,
+"max": 597,
+"plus": false,
+"groups": 4
+},
+"无锡学院": {
+"min": 551,
+"max": 557,
+"plus": false,
+"groups": 2
+},
+"南京医科大学": {
+"min": 566,
+"max": 628,
+"plus": false,
+"groups": 13
+},
+"南京艺术学院": {
+"min": 556,
+"max": 562,
+"plus": false,
+"groups": 2
+},
+"南京邮电大学": {
+"min": 618,
+"max": 618,
+"plus": false,
+"groups": 1
+},
+"南京中医药大学": {
+"min": 534,
+"max": 605,
+"plus": false,
+"groups": 4
+},
+"南开大学": {
+"min": 638,
+"max": 655,
+"plus": false,
+"groups": 5
+},
+"南通大学": {
+"min": 502,
+"max": 571,
+"plus": false,
+"groups": 3
+},
+"南阳理工学院": {
+"min": 496,
+"max": 513,
+"plus": false,
+"groups": 10
+},
+"南阳师范学院": {
+"min": 487,
+"max": 521,
+"plus": false,
+"groups": 5
+},
+"宁波大学": {
+"min": 569,
+"max": 591,
+"plus": false,
+"groups": 4
+},
+"宁波诺丁汉大学": {
+"min": 580,
+"max": 595,
+"plus": false,
+"groups": 4
+},
+"宁夏大学": {
+"min": 572,
+"max": 597,
+"plus": false,
+"groups": 9
+},
+"宁夏师范大学": {
+"min": 485,
+"max": 505,
+"plus": false,
+"groups": 8
+},
+"攀枝花学院": {
+"min": 512,
+"max": 530,
+"plus": false,
+"groups": 2
+},
+"平顶山学院": {
+"min": 493,
+"max": 520,
+"plus": false,
+"groups": 3
+},
+"萍乡学院": {
+"min": 488,
+"max": 514,
+"plus": false,
+"groups": 2
+},
+"普洱学院": {
+"min": 490,
+"max": 490,
+"plus": false,
+"groups": 1
+},
+"齐鲁工业大学": {
+"min": 525,
+"max": 525,
+"plus": false,
+"groups": 1
+},
+"齐齐哈尔大学": {
+"min": 480,
+"max": 514,
+"plus": false,
+"groups": 10
+},
+"齐齐哈尔医学院": {
+"min": 497,
+"max": 548,
+"plus": false,
+"groups": 8
+},
+"青岛大学": {
+"min": 548,
+"max": 552,
+"plus": false,
+"groups": 4
+},
+"青岛科技大学": {
+"min": 545,
+"max": 572,
+"plus": false,
+"groups": 2
+},
+"青岛理工大学": {
+"min": 488,
+"max": 537,
+"plus": false,
+"groups": 4
+},
+"青岛农业大学": {
+"min": 495,
+"max": 510,
+"plus": false,
+"groups": 3
+},
+"青海大学": {
+"min": 577,
+"max": 580,
+"plus": false,
+"groups": 4
+},
+"青海民族大学": {
+"min": 478,
+"max": 510,
+"plus": false,
+"groups": 5
+},
+"青海师范大学": {
+"min": 488,
+"max": 490,
+"plus": false,
+"groups": 2
+},
+"清华大学": {
+"min": 665,
+"max": 665,
+"plus": true,
+"groups": 2
+},
+"曲阜师范大学": {
+"min": 484,
+"max": 523,
+"plus": false,
+"groups": 4
+},
+"曲靖师范学院": {
+"min": 486,
+"max": 488,
+"plus": false,
+"groups": 2
+},
+"泉州师范学院": {
+"min": 486,
+"max": 492,
+"plus": false,
+"groups": 2
+},
+"三峡大学": {
+"min": 534,
+"max": 600,
+"plus": false,
+"groups": 3
+},
+"山东财经大学": {
+"min": 555,
+"max": 560,
+"plus": false,
+"groups": 3
+},
+"山东大学": {
+"min": 626,
+"max": 637,
+"plus": false,
+"groups": 6
+},
+"山东大学威海分校": {
+"min": 616,
+"max": 626,
+"plus": false,
+"groups": 3
+},
+"山东工商学院": {
+"min": 493,
+"max": 512,
+"plus": false,
+"groups": 4
+},
+"山东建筑大学": {
+"min": 489,
+"max": 515,
+"plus": false,
+"groups": 5
+},
+"山东交通学院": {
+"min": 487,
+"max": 520,
+"plus": false,
+"groups": 3
+},
+"山东科技大学": {
+"min": 544,
+"max": 544,
+"plus": false,
+"groups": 1
+},
+"山东理工大学": {
+"min": 501,
+"max": 534,
+"plus": false,
+"groups": 3
+},
+"山东农业大学": {
+"min": 477,
+"max": 513,
+"plus": false,
+"groups": 3
+},
+"山东师范大学": {
+"min": 477,
+"max": 539,
+"plus": false,
+"groups": 4
+},
+"山东政法学院": {
+"min": 504,
+"max": 545,
+"plus": false,
+"groups": 4
+},
+"山东中医药大学": {
+"min": 521,
+"max": 563,
+"plus": false,
+"groups": 3
+},
+"山西财经大学": {
+"min": 514,
+"max": 555,
+"plus": false,
+"groups": 4
+},
+"山西传媒学院": {
+"min": 499,
+"max": 499,
+"plus": false,
+"groups": 1
+},
+"山西大同大学": {
+"min": 496,
+"max": 535,
+"plus": false,
+"groups": 5
+},
+"山西大学": {
+"min": 577,
+"max": 584,
+"plus": false,
+"groups": 2
+},
+"山西工程技术学院": {
+"min": 486,
+"max": 502,
+"plus": false,
+"groups": 4
+},
+"山西能源学院": {
+"min": 507,
+"max": 507,
+"plus": false,
+"groups": 1
+},
+"山西农业大学": {
+"min": 492,
+"max": 508,
+"plus": false,
+"groups": 5
+},
+"山西师范大学": {
+"min": 491,
+"max": 576,
+"plus": false,
+"groups": 5
+},
+"山西电子科技学院": {
+"min": 502,
+"max": 502,
+"plus": false,
+"groups": 1
+},
+"山西医科大学": {
+"min": 489,
+"max": 597,
+"plus": false,
+"groups": 10
+},
+"山西中医药大学": {
+"min": 488,
+"max": 547,
+"plus": false,
+"groups": 5
+},
+"陕西科技大学": {
+"min": 519,
+"max": 583,
+"plus": false,
+"groups": 14
+},
+"陕西理工大学": {
+"min": 498,
+"max": 539,
+"plus": false,
+"groups": 4
+},
+"陕西师范大学": {
+"min": 586,
+"max": 620,
+"plus": false,
+"groups": 5
+},
+"陕西中医药大学": {
+"min": 504,
+"max": 579,
+"plus": false,
+"groups": 7
+},
+"汕头大学": {
+"min": 566,
+"max": 566,
+"plus": false,
+"groups": 1
+},
+"商洛学院": {
+"min": 493,
+"max": 513,
+"plus": false,
+"groups": 3
+},
+"商丘师范学院": {
+"min": 491,
+"max": 539,
+"plus": false,
+"groups": 5
+},
+"上海财经大学": {
+"min": 629,
+"max": 630,
+"plus": false,
+"groups": 3
+},
+"上海大学": {
+"min": 616,
+"max": 616,
+"plus": false,
+"groups": 1
+},
+"上海电力大学": {
+"min": 610,
+"max": 610,
+"plus": false,
+"groups": 1
+},
+"上海对外经贸大学": {
+"min": 574,
+"max": 587,
+"plus": false,
+"groups": 2
+},
+"上海工程技术大学": {
+"min": 545,
+"max": 545,
+"plus": false,
+"groups": 1
+},
+"上海海事大学": {
+"min": 587,
+"max": 603,
+"plus": false,
+"groups": 2
+},
+"上海海洋大学": {
+"min": 582,
+"max": 582,
+"plus": false,
+"groups": 1
+},
+"上海健康医学院": {
+"min": 527,
+"max": 533,
+"plus": false,
+"groups": 2
+},
+"上海交通大学": {
+"min": 665,
+"max": 665,
+"plus": true,
+"groups": 4
+},
+"上海交通大学医学院": {
+"min": 651,
+"max": 665,
+"plus": true,
+"groups": 2
+},
+"上海理工大学": {
+"min": 570,
+"max": 603,
+"plus": false,
+"groups": 4
+},
+"上海立信会计金融学院": {
+"min": 570,
+"max": 577,
+"plus": false,
+"groups": 2
+},
+"上海商学院": {
+"min": 540,
+"max": 552,
+"plus": false,
+"groups": 2
+},
+"上海体育大学": {
+"min": 562,
+"max": 588,
+"plus": false,
+"groups": 3
+},
+"上海外国语大学": {
+"min": 617,
+"max": 620,
+"plus": false,
+"groups": 3
+},
+"上海戏剧学院": {
+"min": 596,
+"max": 596,
+"plus": false,
+"groups": 1
+},
+"上海政法学院": {
+"min": 589,
+"max": 589,
+"plus": false,
+"groups": 1
+},
+"上海中医药大学": {
+"min": 624,
+"max": 624,
+"plus": false,
+"groups": 1
+},
+"上饶师范学院": {
+"min": 489,
+"max": 519,
+"plus": false,
+"groups": 3
+},
+"韶关学院": {
+"min": 492,
+"max": 501,
+"plus": false,
+"groups": 3
+},
+"邵阳学院": {
+"min": 494,
+"max": 495,
+"plus": false,
+"groups": 3
+},
+"绍兴大学": {
+"min": 520,
+"max": 520,
+"plus": false,
+"groups": 1
+},
+"深圳大学": {
+"min": 615,
+"max": 617,
+"plus": false,
+"groups": 2
+},
+"沈阳大学": {
+"min": 506,
+"max": 520,
+"plus": false,
+"groups": 4
+},
+"沈阳工程学院": {
+"min": 582,
+"max": 582,
+"plus": false,
+"groups": 2
+},
+"沈阳工业大学": {
+"min": 487,
+"max": 527,
+"plus": false,
+"groups": 4
+},
+"沈阳航空航天大学": {
+"min": 576,
+"max": 576,
+"plus": false,
+"groups": 1
+},
+"沈阳化工大学": {
+"min": 503,
+"max": 524,
+"plus": false,
+"groups": 3
+},
+"沈阳建筑大学": {
+"min": 493,
+"max": 504,
+"plus": false,
+"groups": 3
+},
+"沈阳理工大学": {
+"min": 537,
+"max": 560,
+"plus": false,
+"groups": 3
+},
+"沈阳农业大学": {
+"min": 502,
+"max": 507,
+"plus": false,
+"groups": 2
+},
+"沈阳师范大学": {
+"min": 526,
+"max": 526,
+"plus": false,
+"groups": 2
+},
+"沈阳体育学院": {
+"min": 491,
+"max": 506,
+"plus": false,
+"groups": 3
+},
+"沈阳药科大学": {
+"min": 549,
+"max": 568,
+"plus": false,
+"groups": 2
+},
+"沈阳医学院": {
+"min": 506,
+"max": 532,
+"plus": false,
+"groups": 4
+},
+"石河子大学": {
+"min": 559,
+"max": 581,
+"plus": false,
+"groups": 4
+},
+"新疆政法学院": {
+"min": 487,
+"max": 496,
+"plus": false,
+"groups": 2
+},
+"石家庄铁道大学": {
+"min": 533,
+"max": 566,
+"plus": false,
+"groups": 6
+},
+"首都经济贸易大学": {
+"min": 585,
+"max": 605,
+"plus": false,
+"groups": 4
+},
+"首都师范大学": {
+"min": 593,
+"max": 607,
+"plus": false,
+"groups": 5
+},
+"首都医科大学": {
+"min": 581,
+"max": 617,
+"plus": false,
+"groups": 5
+},
+"四川大学": {
+"min": 624,
+"max": 659,
+"plus": false,
+"groups": 7
+},
+"四川轻化工大学": {
+"min": 502,
+"max": 508,
+"plus": false,
+"groups": 2
+},
+"四川美术学院": {
+"min": 525,
+"max": 576,
+"plus": false,
+"groups": 2
+},
+"四川农业大学": {
+"min": 570,
+"max": 585,
+"plus": false,
+"groups": 2
+},
+"四川师范大学": {
+"min": 533,
+"max": 570,
+"plus": false,
+"groups": 3
+},
+"四川外国语大学": {
+"min": 518,
+"max": 574,
+"plus": false,
+"groups": 4
+},
+"苏州大学": {
+"min": 608,
+"max": 620,
+"plus": false,
+"groups": 6
+},
+"苏州科技大学": {
+"min": 538,
+"max": 569,
+"plus": false,
+"groups": 4
+},
+"绥化学院": {
+"min": 497,
+"max": 497,
+"plus": false,
+"groups": 1
+},
+"深圳北理莫斯科大学": {
+"min": 579,
+"max": 579,
+"plus": false,
+"groups": 1
+},
+"塔里木大学": {
+"min": 493,
+"max": 496,
+"plus": false,
+"groups": 3
+},
+"太原工业学院": {
+"min": 496,
+"max": 503,
+"plus": false,
+"groups": 3
+},
+"太原科技大学": {
+"min": 501,
+"max": 553,
+"plus": false,
+"groups": 8
+},
+"山西科技学院": {
+"min": 507,
+"max": 507,
+"plus": false,
+"groups": 1
+},
+"太原理工大学": {
+"min": 588,
+"max": 614,
+"plus": false,
+"groups": 12
+},
+"山西工学院": {
+"min": 498,
+"max": 505,
+"plus": false,
+"groups": 3
+},
+"太原师范学院": {
+"min": 481,
+"max": 553,
+"plus": false,
+"groups": 7
+},
+"太原学院": {
+"min": 489,
+"max": 511,
+"plus": false,
+"groups": 5
+},
+"泰山学院": {
+"min": 498,
+"max": 503,
+"plus": false,
+"groups": 3
+},
+"山东第一医科大学": {
+"min": 514,
+"max": 615,
+"plus": false,
+"groups": 15
+},
+"唐山师范学院": {
+"min": 502,
+"max": 505,
+"plus": false,
+"groups": 2
+},
+"唐山学院": {
+"min": 520,
+"max": 534,
+"plus": false,
+"groups": 2
+},
+"天津财经大学": {
+"min": 545,
+"max": 591,
+"plus": false,
+"groups": 9
+},
+"天津城建大学": {
+"min": 488,
+"max": 526,
+"plus": false,
+"groups": 11
+},
+"天津大学": {
+"min": 623,
+"max": 644,
+"plus": false,
+"groups": 6
+},
+"天津工业大学": {
+"min": 561,
+"max": 591,
+"plus": false,
+"groups": 7
+},
+"天津警察学院": {
+"min": 509,
+"max": 509,
+"plus": false,
+"groups": 1
+},
+"天津科技大学": {
+"min": 525,
+"max": 559,
+"plus": false,
+"groups": 9
+},
+"天津理工大学": {
+"min": 523,
+"max": 566,
+"plus": false,
+"groups": 11
+},
+"天津美术学院": {
+"min": 512,
+"max": 519,
+"plus": false,
+"groups": 2
+},
+"天津农学院": {
+"min": 504,
+"max": 515,
+"plus": false,
+"groups": 6
+},
+"天津商业大学": {
+"min": 521,
+"max": 560,
+"plus": false,
+"groups": 9
+},
+"天津师范大学": {
+"min": 526,
+"max": 582,
+"plus": false,
+"groups": 16
+},
+"天津体育学院": {
+"min": 511,
+"max": 521,
+"plus": false,
+"groups": 4
+},
+"天津外国语大学": {
+"min": 522,
+"max": 561,
+"plus": false,
+"groups": 11
+},
+"天津医科大学": {
+"min": 567,
+"max": 664,
+"plus": false,
+"groups": 11
+},
+"天津职业技术师范大学": {
+"min": 506,
+"max": 527,
+"plus": false,
+"groups": 11
+},
+"天津中德应用技术大学": {
+"min": 512,
+"max": 515,
+"plus": false,
+"groups": 3
+},
+"天津中医药大学": {
+"min": 536,
+"max": 630,
+"plus": false,
+"groups": 11
+},
+"天水师范大学": {
+"min": 487,
+"max": 509,
+"plus": false,
+"groups": 3
+},
+"通化师范学院": {
+"min": 487,
+"max": 506,
+"plus": false,
+"groups": 4
+},
+"同济大学": {
+"min": 640,
+"max": 665,
+"plus": true,
+"groups": 6
+},
+"潍坊学院": {
+"min": 500,
+"max": 501,
+"plus": false,
+"groups": 2
+},
+"山东第二医科大学": {
+"min": 511,
+"max": 536,
+"plus": false,
+"groups": 4
+},
+"渭南师范学院": {
+"min": 481,
+"max": 506,
+"plus": false,
+"groups": 2
+},
+"温州大学": {
+"min": 586,
+"max": 596,
+"plus": false,
+"groups": 2
+},
+"温州肯恩大学": {
+"min": 561,
+"max": 563,
+"plus": false,
+"groups": 2
+},
+"温州医科大学": {
+"min": 548,
+"max": 592,
+"plus": false,
+"groups": 4
+},
+"梧州学院": {
+"min": 488,
+"max": 494,
+"plus": false,
+"groups": 2
+},
+"武汉大学": {
+"min": 616,
+"max": 648,
+"plus": false,
+"groups": 6
+},
+"武汉工程大学": {
+"min": 530,
+"max": 585,
+"plus": false,
+"groups": 3
+},
+"武汉科技大学": {
+"min": 574,
+"max": 581,
+"plus": false,
+"groups": 2
+},
+"武汉理工大学": {
+"min": 600,
+"max": 633,
+"plus": false,
+"groups": 6
+},
+"武汉轻工大学": {
+"min": 529,
+"max": 529,
+"plus": false,
+"groups": 1
+},
+"武夷学院": {
+"min": 496,
+"max": 501,
+"plus": false,
+"groups": 2
+},
+"西安财经大学": {
+"min": 519,
+"max": 526,
+"plus": false,
+"groups": 3
+},
+"西安电子科技大学": {
+"min": 603,
+"max": 640,
+"plus": false,
+"groups": 5
+},
+"西安工程大学": {
+"min": 518,
+"max": 550,
+"plus": false,
+"groups": 6
+},
+"西安工业大学": {
+"min": 549,
+"max": 589,
+"plus": false,
+"groups": 4
+},
+"西安建筑科技大学": {
+"min": 495,
+"max": 558,
+"plus": false,
+"groups": 4
+},
+"西安交通大学": {
+"min": 615,
+"max": 663,
+"plus": false,
+"groups": 5
+},
+"西安科技大学": {
+"min": 547,
+"max": 553,
+"plus": false,
+"groups": 2
+},
+"西安理工大学": {
+"min": 577,
+"max": 577,
+"plus": false,
+"groups": 1
+},
+"西安石油大学": {
+"min": 533,
+"max": 567,
+"plus": false,
+"groups": 4
+},
+"西安外国语大学": {
+"min": 539,
+"max": 567,
+"plus": false,
+"groups": 3
+},
+"西安文理学院": {
+"min": 504,
+"max": 519,
+"plus": false,
+"groups": 4
+},
+"西安邮电大学": {
+"min": 595,
+"max": 599,
+"plus": false,
+"groups": 2
+},
+"西北大学": {
+"min": 586,
+"max": 605,
+"plus": false,
+"groups": 7
+},
+"西北工业大学": {
+"min": 630,
+"max": 657,
+"plus": false,
+"groups": 3
+},
+"西北民族大学": {
+"min": 503,
+"max": 549,
+"plus": false,
+"groups": 4
+},
+"西北农林科技大学": {
+"min": 589,
+"max": 621,
+"plus": false,
+"groups": 13
+},
+"西北师范大学": {
+"min": 484,
+"max": 560,
+"plus": false,
+"groups": 7
+},
+"西北政法大学": {
+"min": 600,
+"max": 622,
+"plus": false,
+"groups": 2
+},
+"西藏大学": {
+"min": 541,
+"max": 573,
+"plus": false,
+"groups": 4
+},
+"西华大学": {
+"min": 532,
+"max": 557,
+"plus": false,
+"groups": 2
+},
+"西华师范大学": {
+"min": 521,
+"max": 521,
+"plus": false,
+"groups": 1
+},
+"西交利物浦大学": {
+"min": 577,
+"max": 579,
+"plus": false,
+"groups": 3
+},
+"西南财经大学": {
+"min": 592,
+"max": 619,
+"plus": false,
+"groups": 5
+},
+"西南大学": {
+"min": 584,
+"max": 612,
+"plus": false,
+"groups": 11
+},
+"西南交通大学": {
+"min": 593,
+"max": 629,
+"plus": false,
+"groups": 8
+},
+"西南科技大学": {
+"min": 504,
+"max": 527,
+"plus": false,
+"groups": 4
+},
+"西南林业大学": {
+"min": 484,
+"max": 516,
+"plus": false,
+"groups": 6
+},
+"西南民族大学": {
+"min": 564,
+"max": 571,
+"plus": false,
+"groups": 2
+},
+"西南石油大学": {
+"min": 578,
+"max": 589,
+"plus": false,
+"groups": 3
+},
+"西南医科大学": {
+"min": 566,
+"max": 566,
+"plus": false,
+"groups": 1
+},
+"西南政法大学": {
+"min": 609,
+"max": 623,
+"plus": false,
+"groups": 3
+},
+"厦门大学": {
+"min": 632,
+"max": 638,
+"plus": false,
+"groups": 2
+},
+"厦门理工学院": {
+"min": 534,
+"max": 535,
+"plus": false,
+"groups": 2
+},
+"厦门医学院": {
+"min": 514,
+"max": 518,
+"plus": false,
+"groups": 2
+},
+"湘南学院": {
+"min": 495,
+"max": 536,
+"plus": false,
+"groups": 5
+},
+"湘潭大学": {
+"min": 574,
+"max": 575,
+"plus": false,
+"groups": 2
+},
+"忻州师范学院": {
+"min": 490,
+"max": 521,
+"plus": false,
+"groups": 13
+},
+"新疆财经大学": {
+"min": 486,
+"max": 500,
+"plus": false,
+"groups": 5
+},
+"新疆科技学院": {
+"min": 492,
+"max": 492,
+"plus": false,
+"groups": 1
+},
+"新疆大学": {
+"min": 565,
+"max": 586,
+"plus": false,
+"groups": 3
+},
+"新疆理工学院": {
+"min": 486,
+"max": 489,
+"plus": false,
+"groups": 2
+},
+"新疆工程学院": {
+"min": 486,
+"max": 497,
+"plus": false,
+"groups": 3
+},
+"新疆农业大学": {
+"min": 476,
+"max": 488,
+"plus": false,
+"groups": 4
+},
+"新疆师范大学": {
+"min": 486,
+"max": 523,
+"plus": false,
+"groups": 6
+},
+"新疆医科大学": {
+"min": 506,
+"max": 524,
+"plus": false,
+"groups": 4
+},
+"河南医药大学": {
+"min": 513,
+"max": 513,
+"plus": false,
+"groups": 1
+},
+"信阳师范大学": {
+"min": 500,
+"max": 521,
+"plus": false,
+"groups": 4
+},
+"邢台学院": {
+"min": 493,
+"max": 501,
+"plus": false,
+"groups": 4
+},
+"徐州工程学院": {
+"min": 504,
+"max": 548,
+"plus": false,
+"groups": 2
+},
+"烟台大学": {
+"min": 521,
+"max": 532,
+"plus": false,
+"groups": 4
+},
+"延安大学": {
+"min": 495,
+"max": 557,
+"plus": false,
+"groups": 5
+},
+"延边大学": {
+"min": 534,
+"max": 580,
+"plus": false,
+"groups": 4
+},
+"盐城工学院": {
+"min": 502,
+"max": 502,
+"plus": false,
+"groups": 1
+},
+"盐城师范学院": {
+"min": 498,
+"max": 511,
+"plus": false,
+"groups": 3
+},
+"燕山大学": {
+"min": 537,
+"max": 575,
+"plus": false,
+"groups": 5
+},
+"扬州大学": {
+"min": 564,
+"max": 578,
+"plus": false,
+"groups": 3
+},
+"宜春学院": {
+"min": 488,
+"max": 495,
+"plus": false,
+"groups": 6
+},
+"玉林师范学院": {
+"min": 483,
+"max": 498,
+"plus": false,
+"groups": 5
+},
+"玉溪师范学院": {
+"min": 493,
+"max": 496,
+"plus": false,
+"groups": 2
+},
+"云南财经大学": {
+"min": 489,
+"max": 549,
+"plus": false,
+"groups": 10
+},
+"云南大学": {
+"min": 580,
+"max": 604,
+"plus": false,
+"groups": 11
+},
+"云南民族大学": {
+"min": 504,
+"max": 533,
+"plus": false,
+"groups": 4
+},
+"云南农业大学": {
+"min": 496,
+"max": 501,
+"plus": false,
+"groups": 2
+},
+"云南师范大学": {
+"min": 504,
+"max": 555,
+"plus": false,
+"groups": 3
+},
+"云南中医药大学": {
+"min": 489,
+"max": 576,
+"plus": false,
+"groups": 3
+},
+"运城学院": {
+"min": 500,
+"max": 500,
+"plus": false,
+"groups": 1
+},
+"枣庄学院": {
+"min": 501,
+"max": 501,
+"plus": false,
+"groups": 1
+},
+"张家口学院": {
+"min": 515,
+"max": 515,
+"plus": false,
+"groups": 1
+},
+"浙江财经大学": {
+"min": 569,
+"max": 593,
+"plus": false,
+"groups": 6
+},
+"浙江传媒学院": {
+"min": 566,
+"max": 584,
+"plus": false,
+"groups": 5
+},
+"浙江大学": {
+"min": 665,
+"max": 665,
+"plus": true,
+"groups": 2
+},
+"浙江大学医学院": {
+"min": 650,
+"max": 650,
+"plus": false,
+"groups": 1
+},
+"浙江工商大学": {
+"min": 548,
+"max": 562,
+"plus": false,
+"groups": 2
+},
+"浙江工业大学": {
+"min": 578,
+"max": 604,
+"plus": false,
+"groups": 4
+},
+"浙江科技大学": {
+"min": 495,
+"max": 547,
+"plus": false,
+"groups": 4
+},
+"浙江理工大学": {
+"min": 560,
+"max": 573,
+"plus": false,
+"groups": 3
+},
+"浙江农林大学": {
+"min": 545,
+"max": 579,
+"plus": false,
+"groups": 3
+},
+"浙江师范大学": {
+"min": 518,
+"max": 571,
+"plus": false,
+"groups": 6
+},
+"浙江中医药大学": {
+"min": 543,
+"max": 596,
+"plus": false,
+"groups": 4
+},
+"郑州大学": {
+"min": 595,
+"max": 614,
+"plus": false,
+"groups": 10
+},
+"郑州工程技术学院": {
+"min": 494,
+"max": 503,
+"plus": false,
+"groups": 2
+},
+"郑州航空工业管理学院": {
+"min": 505,
+"max": 563,
+"plus": false,
+"groups": 5
+},
+"郑州轻工业大学": {
+"min": 517,
+"max": 532,
+"plus": false,
+"groups": 2
+},
+"中北大学": {
+"min": 521,
+"max": 594,
+"plus": false,
+"groups": 11
+},
+"中国传媒大学": {
+"min": 593,
+"max": 635,
+"plus": false,
+"groups": 10
+},
+"中国地质大学(北京)": {
+"min": 583,
+"max": 607,
+"plus": false,
+"groups": 8
+},
+"中国地质大学(武汉)": {
+"min": 588,
+"max": 610,
+"plus": false,
+"groups": 8
+},
+"中国海洋大学": {
+"min": 612,
+"max": 627,
+"plus": false,
+"groups": 7
+},
+"中国计量大学": {
+"min": 579,
+"max": 600,
+"plus": false,
+"groups": 3
+},
+"中国科学技术大学": {
+"min": 665,
+"max": 665,
+"plus": true,
+"groups": 1
+},
+"中国科学院大学": {
+"min": 665,
+"max": 665,
+"plus": true,
+"groups": 1
+},
+"中国矿业大学": {
+"min": 573,
+"max": 622,
+"plus": false,
+"groups": 4
+},
+"中国矿业大学(北京)": {
+"min": 600,
+"max": 615,
+"plus": false,
+"groups": 3
+},
+"中国劳动关系学院": {
+"min": 540,
+"max": 565,
+"plus": false,
+"groups": 4
+},
+"中国美术学院": {
+"min": 621,
+"max": 621,
+"plus": false,
+"groups": 1
+},
+"中国民航大学": {
+"min": 590,
+"max": 598,
+"plus": false,
+"groups": 5
+},
+"中国民用航空飞行学院": {
+"min": 530,
+"max": 563,
+"plus": false,
+"groups": 4
+},
+"中国农业大学": {
+"min": 607,
+"max": 633,
+"plus": false,
+"groups": 7
+},
+"中国人民大学": {
+"min": 665,
+"max": 665,
+"plus": true,
+"groups": 2
+},
+"中国人民大学(苏州校区)": {
+"min": 645,
+"max": 654,
+"plus": false,
+"groups": 2
+},
+"中国人民警察大学": {
+"min": 533,
+"max": 534,
+"plus": false,
+"groups": 2
+},
+"中国石油大学(北京)": {
+"min": 597,
+"max": 619,
+"plus": false,
+"groups": 6
+},
+"中国石油大学(北京)克拉玛依校区": {
+"min": 593,
+"max": 593,
+"plus": false,
+"groups": 1
+},
+"中国石油大学(华东)": {
+"min": 610,
+"max": 616,
+"plus": false,
+"groups": 2
+},
+"山东石油化工学院": {
+"min": 500,
+"max": 515,
+"plus": false,
+"groups": 2
+},
+"中国戏曲学院": {
+"min": 519,
+"max": 551,
+"plus": false,
+"groups": 3
+},
+"中国药科大学": {
+"min": 580,
+"max": 614,
+"plus": false,
+"groups": 4
+},
+"中国医科大学": {
+"min": 467,
+"max": 624,
+"plus": false,
+"groups": 3
+},
+"中国政法大学": {
+"min": 596,
+"max": 654,
+"plus": false,
+"groups": 3
+},
+"中南财经政法大学": {
+"min": 570,
+"max": 621,
+"plus": false,
+"groups": 4
+},
+"中南大学": {
+"min": 622,
+"max": 652,
+"plus": false,
+"groups": 8
+},
+"中南林业科技大学": {
+"min": 511,
+"max": 535,
+"plus": false,
+"groups": 3
+},
+"中南民族大学": {
+"min": 559,
+"max": 571,
+"plus": false,
+"groups": 2
+},
+"中山大学": {
+"min": 635,
+"max": 661,
+"plus": false,
+"groups": 3
+},
+"中央财经大学": {
+"min": 621,
+"max": 650,
+"plus": false,
+"groups": 4
+},
+"中央美术学院": {
+"min": 576,
+"max": 582,
+"plus": false,
+"groups": 3
+},
+"中央民族大学": {
+"min": 607,
+"max": 622,
+"plus": false,
+"groups": 5
+},
+"中央戏剧学院": {
+"min": 588,
+"max": 588,
+"plus": false,
+"groups": 1
+},
+"中原工学院": {
+"min": 497,
+"max": 497,
+"plus": false,
+"groups": 1
+},
+"遵义医科大学": {
+"min": 507,
+"max": 576,
+"plus": false,
+"groups": 3
+},
+"中国社会科学院大学": {
+"min": 619,
+"max": 619,
+"plus": false,
+"groups": 1
+},
+"哈尔滨工业大学(深圳)": {
+"min": 665,
+"max": 665,
+"plus": true,
+"groups": 1
+},
+"海南比勒费尔德应用科学大学": {
+"min": 465,
+"max": 475,
+"plus": false,
+"groups": 4
+},
+"青海理工学院": {
+"min": 486,
+"max": 495,
+"plus": false,
+"groups": 2
+},
+"桂林师范学院": {
+"min": 495,
+"max": 495,
+"plus": false,
+"groups": 1
+},
+"厦门大学(马来西亚分校)": {
+"min": 614,
+"max": 619,
+"plus": false,
+"groups": 2
+},
+"朝阳师范学院": {
+"min": 491,
+"max": 500,
+"plus": false,
+"groups": 2
+},
+"肇庆医学院": {
+"min": 496,
+"max": 533,
+"plus": false,
+"groups": 3
+},
+"安徽艺术学院": {
+"min": 510,
+"max": 510,
+"plus": false,
+"groups": 1
+},
+"山西医药学院": {
+"min": 501,
+"max": 522,
+"plus": false,
+"groups": 5
+},
+"西安戏剧学院": {
+"min": 508,
+"max": 508,
+"plus": false,
+"groups": 1
+},
+"江西飞行学院": {
+"min": 521,
+"max": 521,
+"plus": false,
+"groups": 1
+},
+"天津职业技术师范大学(联合培养)": {
+"min": 502,
+"max": 509,
+"plus": false,
+"groups": 6
+},
+"河北石油职业技术大学(高职本科)": {
+"min": 495,
+"max": 498,
+"plus": false,
+"groups": 2
+},
+"兰州石化职业技术大学(高职本科)": {
+"min": 492,
+"max": 495,
+"plus": false,
+"groups": 3
+},
+"河北科技工程职业技术大学(高职本科)": {
+"min": 496,
+"max": 501,
+"plus": false,
+"groups": 3
+},
+"兰州资源环境职业技术大学(高职本科)": {
+"min": 491,
+"max": 491,
+"plus": false,
+"groups": 1
+},
+"长春汽车职业技术大学(高职本科)": {
+"min": 497,
+"max": 497,
+"plus": false,
+"groups": 1
+},
+"民政职业大学(高职本科)": {
+"min": 508,
+"max": 516,
+"plus": false,
+"groups": 3
+},
+"广东轻工职业技术大学(高职本科)": {
+"min": 492,
+"max": 512,
+"plus": false,
+"groups": 4
+},
+"四川工程职业技术大学(高职本科)": {
+"min": 497,
+"max": 497,
+"plus": false,
+"groups": 1
+},
+"河北工业职业技术大学(高职本科)": {
+"min": 495,
+"max": 503,
+"plus": false,
+"groups": 6
+},
+"北京科技职业大学(高职本科)": {
+"min": 514,
+"max": 514,
+"plus": false,
+"groups": 1
+},
+"北京石油化工学院(高职本科)": {
+"min": 551,
+"max": 551,
+"plus": false,
+"groups": 1
+},
+"重庆电子科技职业大学(高职本科)": {
+"min": 500,
+"max": 500,
+"plus": false,
+"groups": 2
+},
+"哈尔滨建筑科技职业大学(高职本科)": {
+"min": 488,
+"max": 488,
+"plus": false,
+"groups": 1
+},
+"天津职业大学(高职本科)": {
+"min": 501,
+"max": 521,
+"plus": false,
+"groups": 3
+},
+"成都航空职业技术大学(高职本科)": {
+"min": 532,
+"max": 532,
+"plus": false,
+"groups": 1
+},
+"黑龙江农业工程职业技术大学(高职本科)": {
+"min": 490,
+"max": 490,
+"plus": false,
+"groups": 1
+},
+"吉林铁道职业技术大学(高职本科)": {
+"min": 527,
+"max": 527,
+"plus": false,
+"groups": 1
+},
+"内蒙古建筑职业技术大学(高职本科)": {
+"min": 488,
+"max": 492,
+"plus": false,
+"groups": 2
+},
+"深圳职业技术大学(高职本科)": {
+"min": 527,
+"max": 532,
+"plus": false,
+"groups": 2
+},
+"重庆工业职业技术大学(高职本科)": {
+"min": 500,
+"max": 500,
+"plus": false,
+"groups": 1
+},
+"唐山工业职业技术大学(高职本科)": {
+"min": 496,
+"max": 496,
+"plus": false,
+"groups": 1
+},
+"哈尔滨职业技术大学(高职本科)": {
+"min": 496,
+"max": 496,
+"plus": false,
+"groups": 1
+},
+"山西工程科技职业大学(高职本科)": {
+"min": 495,
+"max": 495,
+"plus": false,
+"groups": 1
+},
+"长春职业技术大学(高职本科)": {
+"min": 494,
+"max": 494,
+"plus": false,
+"groups": 1
+}
+}

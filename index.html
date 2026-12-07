@@ -57,6 +57,7 @@ nav .tag{font-size:12px;color:#bcd0f5;border:1px solid #33507f;border-radius:999
 .pop{font-size:12.5px;width:320px;max-width:82vw;background:var(--card);border:1px solid #33465f;border-radius:14px;padding:16px 18px;color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.55)}
 .pop h3{font-size:15px;margin-bottom:8px;color:#fff;line-height:1.45}
 .rank{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:-2px 0 6px}
+.pop img.mainimg{width:100%;border-radius:10px;margin:2px 0 8px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .rk{font-size:11px;padding:2px 7px;border-radius:20px;background:#1d2530;border:1px solid #2c3644;color:#aeb9c5}
 .rk b{color:#e8eef5;font-weight:600}
 .rk.q{border-color:#8a6d3b;background:#241d10;color:#c9a86a}
@@ -941,6 +942,48 @@ const SFE = [
 ];
 
 /* 合并全部条目 */
+const IMG = {
+  "上海交通大学":"img/u015.jpg",
+  "东北大学":"img/u011.jpg",
+  "东南大学":"img/u019.jpg",
+  "中南大学":"img/u027.jpg",
+  "中国人民大学":"img/u002.jpg",
+  "中国农业大学":"img/u006.jpg",
+  "中国海洋大学":"img/u024.jpg",
+  "中国科学技术大学":"img/u021.jpg",
+  "中央民族大学":"img/u007.jpg",
+  "中山大学":"img/u030.jpg",
+  "兰州大学":"img/u038.jpg",
+  "北京大学":"img/u000.jpg",
+  "北京师范大学":"img/u005.jpg",
+  "北京理工大学":"img/u004.jpg",
+  "北京航空航天大学":"img/u003.jpg",
+  "华东师范大学":"img/u017.jpg",
+  "华中科技大学":"img/u026.jpg",
+  "华南理工大学":"img/u031.jpg",
+  "南京大学":"img/u018.jpg",
+  "南开大学":"img/u008.jpg",
+  "厦门大学":"img/u022.jpg",
+  "吉林大学":"img/u012.jpg",
+  "同济大学":"img/u016.jpg",
+  "哈尔滨工业大学":"img/u013.jpg",
+  "四川大学":"img/u033.jpg",
+  "国防科技大学":"img/u029.jpg",
+  "复旦大学":"img/u014.jpg",
+  "大连理工大学":"img/u010.jpg",
+  "天津大学":"img/u009.jpg",
+  "山东大学":"img/u023.jpg",
+  "武汉大学":"img/u025.jpg",
+  "浙江大学":"img/u020.jpg",
+  "清华大学":"img/u001.jpg",
+  "湖南大学":"img/u028.jpg",
+  "电子科技大学":"img/u034.jpg",
+  "西北农林科技大学":"img/u037.jpg",
+  "西北工业大学":"img/u036.jpg",
+  "西安交通大学":"img/u035.jpg",
+  "重庆大学":"img/u032.jpg"
+};
+
 const RANK = {
   "北京大学":{qs:"13",us:"19"},
   "清华大学":{qs:"14",us:"6"},
@@ -1091,6 +1134,7 @@ function popupHtml(d){
   return `<div class="pop">
     <h3>${d.name}${tierBadge(d.tier)}</h3>
     ${rkHtml}
+    ${IMG && IMG[d.name] ? `<img class="mainimg" src="${IMG[d.name]}" alt="${d.name}" loading="lazy" onerror="this.remove()">` : ''}
     <div class="row"><b>地区：</b>${d.city}</div>
     ${d.partner?`<div class="row"><b>合作方：</b>${d.partner}</div>`:''}
     <div class="row"><b>招生：</b>${intake}</div>

@@ -56,6 +56,14 @@ nav .tag{font-size:12px;color:#bcd0f5;border:1px solid #33507f;border-radius:999
 .tier.tsfe{background:#3a2c12;color:#fcd34d}
 .pop{font-size:12.5px;width:320px;max-width:82vw;background:var(--card);border:1px solid #33465f;border-radius:14px;padding:16px 18px;color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.55)}
 .pop h3{font-size:15px;margin-bottom:8px;color:#fff;line-height:1.45}
+.rank{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:-2px 0 6px}
+.rk{font-size:11px;padding:2px 7px;border-radius:20px;background:#1d2530;border:1px solid #2c3644;color:#aeb9c5}
+.rk b{color:#e8eef5;font-weight:600}
+.rk.q{border-color:#8a6d3b;background:#241d10;color:#c9a86a}
+.rk.q b{color:#e3b341}
+.rk.u{border-color:#3d5a80;background:#101a26;color:#7ea4cf}
+.rk.u b{color:#9cc2ea}
+.rank i{color:#8b94a3;font-size:11px;font-style:normal;margin-left:2px}
 .pop .row{margin-top:7px;display:flex;gap:10px;line-height:1.6}
 .pop .row b{flex:0 0 78px;color:var(--sub);font-weight:600}
 .pop a{color:#60a5fa;text-decoration:none;word-break:break-all}
@@ -933,6 +941,97 @@ const SFE = [
 ];
 
 /* 合并全部条目 */
+const RANK = {
+  "北京大学":{qs:"13",us:"19"},
+  "清华大学":{qs:"14",us:"6"},
+  "中国人民大学":{qs:"521",us:"343"},
+  "北京航空航天大学":{qs:"349",us:"183"},
+  "北京理工大学":{qs:"243",us:"152"},
+  "北京师范大学":{qs:"237",us:"135"},
+  "中国农业大学":{qs:"477",us:"192"},
+  "南开大学":{qs:"329",us:"146"},
+  "天津大学":{qs:"235",us:"166"},
+  "大连理工大学":{qs:"463",us:"254"},
+  "吉林大学":{qs:"488",us:"255"},
+  "哈尔滨工业大学":{qs:"190"},
+  "复旦大学":{qs:"26",us:"49"},
+  "上海交通大学":{qs:"36",us:"37"},
+  "同济大学":{qs:"146"},
+  "华东师范大学":{qs:"394",us:"227"},
+  "南京大学":{qs:"90",us:"77"},
+  "东南大学":{qs:"335",us:"133"},
+  "浙江大学":{qs:"47",us:"35"},
+  "中国科学技术大学":{qs:"134",us:"59"},
+  "厦门大学":{qs:"303",us:"176"},
+  "山东大学":{qs:"309",us:"222"},
+  "中国海洋大学":{qs:"801-850"},
+  "武汉大学":{qs:"165",us:"85"},
+  "华中科技大学":{qs:"307",us:"92"},
+  "湖南大学":{qs:"477",us:"115"},
+  "中山大学":{qs:"258",us:"74"},
+  "华南理工大学":{qs:"342",us:"162"},
+  "重庆大学":{qs:"465",us:"202"},
+  "四川大学":{qs:"300",us:"139"},
+  "电子科技大学":{qs:"488",us:"152"},
+  "西安交通大学":{qs:"296"},
+  "西北工业大学":{qs:"425",us:"182"},
+  "西北农林科技大学":{qs:"731-740",us:"281"},
+  "兰州大学":{qs:"721-730"},
+  "北京科技大学":{qs:"443"},
+  "北京交通大学":{qs:"771-780"},
+  "北京邮电大学":{qs:"1001-1200"},
+  "中国政法大学":{qs:"1401+"},
+  "对外经济贸易大学":{qs:"1401+"},
+  "北京外国语大学":{qs:"1201-1400"},
+  "北京林业大学":{qs:"731-740"},
+  "上海财经大学":{qs:"1201-1400"},
+  "华东理工大学":{qs:"670"},
+  "上海大学":{qs:"443",us:"279"},
+  "东华大学":{qs:"851-900"},
+  "南京理工大学":{qs:"675"},
+  "南京航空航天大学":{qs:"721-730"},
+  "苏州大学":{qs:"711-720",us:"312"},
+  "南京农业大学":{qs:"901-950",us:"318"},
+  "南京师范大学":{qs:"901-950"},
+  "中国矿业大学":{qs:"659"},
+  "安徽大学":{qs:"1201-1400"},
+  "郑州大学":{qs:"581",us:"208"},
+  "华中师范大学":{qs:"1201-1400"},
+  "武汉理工大学":{qs:"951-1000",us:"299"},
+  "中国地质大学（武汉）":{qs:"677",us:"204"},
+  "暨南大学":{qs:"483",us:"324"},
+  "西南财经大学":{qs:"951-1000"},
+  "西安电子科技大学":{qs:"851-900"},
+  "陕西师范大学":{qs:"1001-1200"},
+  "西湖大学":{us:"290"},
+  "南方科技大学":{qs:"317"},
+  "深圳大学":{qs:"416",us:"166"},
+  "浙江工业大学":{qs:"560"},
+  "江苏大学":{qs:"701-710",us:"233"},
+  "南京邮电大学":{us:"688"},
+  "宁波大学":{qs:"1001-1200"},
+  "香港中文大学（统招 / 国际学历双通道）":{qs:"18",us:"28"},
+  "香港大学（内地高考 / 国际学历双通道）":{qs:"11",us:"40"},
+  "香港科技大学（内地高考 / 国际学历双通道）":{qs:"33",us:"82"},
+  "香港城市大学（内地高考 / 国际学历双通道）":{qs:"52",us:"47"},
+  "香港理工大学（内地高考 / 国际学历双通道）":{qs:"50",us:"52"},
+  "香港浸会大学（内地高考 / 国际学历双通道）":{qs:"216"},
+  "澳门大学（独立招生）":{qs:"267",us:"206"},
+  "澳门理工大学（独立招生）":{qs:"951-1000"},
+  "澳门科技大学（高考 / 国际课程双通道）":{qs:"398",us:"568"},
+  "宁波诺丁汉大学":{qs:"97",tag:"外方 · 英国诺丁汉大学"},
+  "西交利物浦大学":{us:"169",tag:"外方 · 英国利物浦大学"},
+  "北师港浸大（UIC）":{qs:"216",tag:"外方 · 香港浸会大学"},
+  "上海纽约大学":{us:"31",tag:"外方 · 美国纽约大学"},
+  "昆山杜克大学":{qs:"70",tag:"外方 · 美国杜克大学"},
+  "香港中文大学（深圳）":{qs:"18",us:"28",tag:"颁港中文学位"},
+  "香港科技大学（广州）":{qs:"33",us:"82",tag:"颁港科大学位"},
+  "香港城市大学（东莞）":{qs:"52",us:"47",tag:"颁港城大学位"},
+  "浙江大学爱丁堡大学联合学院（ZJE）":{qs:"35",tag:"外方 · 爱丁堡大学"},
+  "浙大伊利诺伊大学厄巴纳香槟校区联合学院（ZJUI）":{qs:"74",us:"98",tag:"外方 · UIUC"},
+  "西南交通大学利兹学院":{qs:"77",tag:"外方 · 利兹大学"}
+};
+
 const ALL = DATA.concat(UNIS).concat(SFE);
 
 /* ===================== 高德地图初始化 ===================== */
@@ -987,8 +1086,11 @@ function popupHtml(d){
   const intake = d.intake || "参加普通高考，按所在省批次填报志愿";
   const diploma = d.diploma || "本校本科毕业证书 + 学士学位";
   const regionNote = REGION_NOTE[d.cat] || "";
+  const rk = RANK[d.name];
+  const rkHtml = rk ? `<div class="row rank">${rk.qs?`<span class="rk q">QS 2027 <b>第${rk.qs}名</b></span>`:''}${rk.us?`<span class="rk u">US News 2026-27 <b>第${rk.us}名</b></span>`:''}${rk.tag?`<i>${rk.tag}</i>`:''}</div>` : '';
   return `<div class="pop">
     <h3>${d.name}${tierBadge(d.tier)}</h3>
+    ${rkHtml}
     <div class="row"><b>地区：</b>${d.city}</div>
     ${d.partner?`<div class="row"><b>合作方：</b>${d.partner}</div>`:''}
     <div class="row"><b>招生：</b>${intake}</div>

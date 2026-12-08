@@ -74,6 +74,7 @@ nav .tag{font-size:12px;color:#bcd0f5;border:1px solid #33507f;border-radius:999
 .rank i{color:#8b94a3;font-size:11px;font-style:normal;margin-left:2px}
 .pop .row{margin-top:7px;display:flex;gap:10px;line-height:1.6}
 .pop .row b{flex:0 0 78px;color:var(--sub);font-weight:600}
+.pop .row i{color:#8b94a3;font-size:11px;font-style:normal;margin-left:6px}
 .pop a{color:#60a5fa;text-decoration:none;word-break:break-all}
 /* 右侧详情抽屉 */
 .drawer-mask{position:fixed;inset:0;background:rgba(3,7,13,.55);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:2000}
@@ -150,6 +151,7 @@ nav .tag{font-size:12px;color:#bcd0f5;border:1px solid #33507f;border-radius:999
       <li>境外学历学位认证：教育部留学服务中心 <a href="https://zwfw.cscse.edu.cn/" target="_blank">zwfw.cscse.edu.cn</a>；计划外单证项目、4+0 无境外学习事实者，认证口径与“国（境）外学历学位认证”不同，考公、进国企、落户、留学人员待遇可能受限。</li>
       <li>港澳台侨联招简章：国务院港澳办 <a href="https://www.hmo.gov.cn" target="_blank">www.hmo.gov.cn</a>；港澳高校内地招生指南：阳光高考 <a href="https://gaokao.chsi.com.cn/gkzt/gagx2026" target="_blank">gaokao.chsi.com.cn</a>。</li>
       <li>第二类、第三类在本图中为代表性举例，并非穷尽名单；完整计划内机构与项目请以上述监管平台及各省招生计划为准。</li>
+      <li>「两院院士」为 2023-02 公开统计口径（含双聘，人数以各校官网最新数据为准）；「2025 新增」为 2025-11 两院院士增选当选人数。</li>
       <li>排名年份：QS 2026（2025-06 发布）、THE 2026（2025-10 发布）、软科中国大学排名 2026；“在津录取”为天津市 2026 年普通类本科批 A 阶段各院校专业组录取最低分范围（含各类专业组；按天津规定，特高分段专业组不公布具体分值，以 ≥665 标注）。数据来源：天津招考资讯网及 QS/THE/软科官方榜单。</li><li>“985 / 211 / 双一流”为中方母体高校头衔；合作外方（境外/港澳台）院校不套用内地头衔。“强势专业”为该校或合作项目的代表性方向，每年招生专业以学校本科招生网公布为准。地图点位为城市/校区级示意坐标。</li>
       <li>985 共 39 所、纯 211（非 985）共 77 所，合计 116 所，按通行工程口径列入；国防科大、海军/空军军医大学为军事院校，中央音乐学院为艺术类，北京体育大学为体育类，招生批次、体检政审与专业校考要求特殊，报考前须核对本省招生计划。</li>
       <li>“特色双非 · 新型研究型与地方强校”组不含传统 985/211，含南科大、上科大、浙工大、南邮、宁大等新晋双一流及头部地方强校；新型研究型大学多为小而精、大类招生、后期自主选专业，招生方式（综评/统招）与招生省份逐年调整，以当年简章为准。</li>
@@ -1147,11 +1149,19 @@ const REGION_NOTE = {
   mo:"本科：公立（澳大/澳理工/旅游大学）须提交高考成绩；澳科大另设持国际课程成绩内地生直接入学通道；城大须高考；硕博：申请制，不强制高考。",
   tw:"本科：陆生联招会统一申请，须提交高考成绩（国际课程仅作补充材料，不能替代高考，限指定户籍省市）；硕博：申请制，不强制高考。"
 };
+const ACAD={"清华大学":83,"北京大学":64,"浙江大学":39,"复旦大学":33,"上海交通大学":32,"南京大学":30,"哈尔滨工业大学":28,"中国科学技术大学":21,"北京航空航天大学":19,"华中科技大学":17,"同济大学":17,"国防科技大学":16,"天津大学":16,"东南大学":15,"西安交通大学":13,"武汉大学":13,"中南大学":13,"中山大学":13,"北京理工大学":13,"中国农业大学":12,"大连理工大学":12,"厦门大学":12,"四川大学":12,"吉林大学":10,"南开大学":8,"西北工业大学":7,"华南理工大学":7,"兰州大学":7,"电子科技大学":5,"山东大学":5,"湖南大学":5,"东北大学":5,"重庆大学":5,"北京师范大学":5,"中国海洋大学":4,"西北农林科技大学":4,"华东师范大学":2,"中国人民大学":0,"中央民族大学":0};
+const ACAD_NEW={"清华大学":9,"北京大学":6,"中国科学技术大学":5,"上海交通大学":4,"北京航空航天大学":4,"武汉大学":3,"南京大学":3,"浙江大学":3,"哈尔滨工业大学":2,"西北工业大学":2,"中南大学":2,"中山大学":2,"山东大学":2,"北京科技大学":2,"华中科技大学":1,"复旦大学":1,"南开大学":1,"同济大学":1,"东南大学":1,"北京理工大学":1,"湖南大学":1,"四川大学":1,"西安交通大学":1,"国防科技大学":1,"南方科技大学":1,"北京邮电大学":1,"西南交通大学":1,"华南师范大学":1,"中国矿业大学":1,"中国矿业大学（北京）":1,"中国地质大学（武汉）":1};
 function popupHtml(d){
   const intake = d.intake || "参加普通高考，按所在省批次填报志愿";
   const diploma = d.diploma || "本校本科毕业证书 + 学士学位";
   const regionNote = REGION_NOTE[d.cat] || "";
   const rk = RANK[d.name];
+  const acBase = d.name.replace(/（.*?）|\(.*?\)/g,'').trim();
+  const ac = ACAD[d.name]!==undefined?ACAD[d.name]:ACAD[acBase];
+  const acNew = ACAD_NEW[d.name];
+  const acadHtml = ac!==undefined
+    ? `<div class="row"><b>两院院士：</b>${ac} 人${acNew?`（2025 新增 ${acNew} 人）`:''}<i>2023-02 统计口径</i></div>`
+    : (acNew?`<div class="row"><b>两院院士：</b>2025 新增 ${acNew} 人（两年一届增选）</div>`:'');
   const tj = TJ[d.name];
   const tjHtml = tj ? `<div class="row tj">🎯 在津录取(2026) <b${tj[2]?' title="天津对特高分段专业组不公布具体最低分，⁺ 表示另有专业组≥665"':''}>${tj[0]>=665&&tj[2]?'≥665':tj[0]+(tj[1]>tj[0]?'–'+tj[1]:'')+(tj[2]?'<sup>⁺</sup>':'')}</b> 分</div>` : '';
   const pq = PARTNERQ[d.name];
@@ -1169,6 +1179,7 @@ function popupHtml(d){
     <div class="row"><b>文凭：</b>${diploma}</div>
     ${d.fee?`<div class="row"><b>学费：</b>${d.fee}</div>`:''}
     ${d.scholar?`<div class="row"><b>奖学金：</b>${d.scholar}</div>`:''}
+    ${acadHtml}
     ${d.strong?`<div class="row"><b>强势/代表专业：</b>${d.strong}</div>`:''}
     ${d.note?`<div class="row"><b>备注：</b>${d.note}</div>`:''}
     ${d.url?`<div class="row"><b>官网：</b><a href="${d.url}" target="_blank">${d.url}</a></div>`:''}

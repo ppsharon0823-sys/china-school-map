@@ -75,6 +75,19 @@ nav .tag{font-size:12px;color:#bcd0f5;border:1px solid #33507f;border-radius:999
 .pop .row{margin-top:7px;display:flex;gap:10px;line-height:1.6}
 .pop .row b{flex:0 0 78px;color:var(--sub);font-weight:600}
 .pop a{color:#60a5fa;text-decoration:none;word-break:break-all}
+/* 右侧详情抽屉 */
+.drawer-mask{position:fixed;inset:0;background:rgba(3,7,13,.55);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:2000}
+.drawer-mask.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:400px;max-width:94vw;background:var(--card);border-left:1px solid var(--line);box-shadow:-18px 0 46px rgba(0,0,0,.5);transform:translateX(106%);transition:transform .34s cubic-bezier(.32,.72,0,1);z-index:2001;display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.drawer-head .t{font-size:11.5px;letter-spacing:.22em;color:var(--sub);font-weight:600}
+.drawer-close{border:1px solid var(--line);background:var(--card2);color:var(--ink);width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s}
+.drawer-close:hover{border-color:#41608c;background:#223349}
+.drawer-body{overflow-y:auto;overflow-x:hidden;padding:16px 18px 28px;flex:1}
+.drawer-body::-webkit-scrollbar{width:8px}
+.drawer-body::-webkit-scrollbar-thumb{background:#2b3b52;border-radius:8px}
+.drawer .pop{width:auto;max-width:none;background:transparent;border:none;box-shadow:none;padding:0}
 .foot{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:12.5px;color:var(--sub)}
 .foot h3{font-size:13.5px;color:var(--ink);margin-bottom:8px}
 .foot ul{padding-left:18px}
@@ -143,6 +156,12 @@ nav .tag{font-size:12px;color:#bcd0f5;border:1px solid #33507f;border-radius:999
     </ul>
   </div>
 </div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head"><span class="t">高校详情</span><button class="drawer-close" id="drawerClose" aria-label="关闭">&#10005;</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
 
 <script>
 /* 高德安全密钥（须在 loader 之前配置） */
@@ -1083,7 +1102,7 @@ const ALL = DATA.concat(UNIS).concat(SFE);
 /* ===================== 高德地图初始化 ===================== */
 const AMAP_KEY = "6de1ccfa1b090f873830efd26e3b45bb";
 let active = new Set(Object.keys(CATS));
-let map, infoWindow, markers = [];
+let map, markers = [];
 
 /* 身份 → 可报考分类映射 */
 const IDENTITY = {
@@ -1156,6 +1175,22 @@ function popupHtml(d){
   </div>`;
 }
 
+/* 右侧抽屉：打开 / 关闭 */
+function openDrawer(d){
+  document.getElementById('drawerBody').innerHTML = popupHtml(d);
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawerMask').classList.add('show');
+  document.getElementById('drawer').setAttribute('aria-hidden','false');
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawerMask').classList.remove('show');
+  document.getElementById('drawer').setAttribute('aria-hidden','true');
+}
+document.getElementById('drawerMask').onclick = closeDrawer;
+document.getElementById('drawerClose').onclick = closeDrawer;
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDrawer(); });
+
 AMapLoader.load({
   key: AMAP_KEY,
   version: "2.0",
@@ -1170,7 +1205,6 @@ AMapLoader.load({
   });
   map.addControl(new AMap.Scale());
   map.addControl(new AMap.ToolBar({position:"RB"}));
-  infoWindow = new AMap.InfoWindow({isCustom:true, offset:[0,-16], closeWhenClickMap:true, anchor:"bottom-center"});
 
   ALL.forEach((d,i)=>{
     const c = CATS[d.cat];
@@ -1180,10 +1214,7 @@ AMapLoader.load({
       content: `<div class="amap-marker-dot" style="background:${c.hex}"></div>`,
       title: d.name
     });
-    marker.on("click", ()=>{
-      infoWindow.setContent(popupHtml(d));
-      infoWindow.open(map, [d.lng, d.lat]);
-    });
+    marker.on("click", ()=>{ openDrawer(d); });
     marker.setMap(map);
     markers.push(marker);
   });
@@ -1272,8 +1303,7 @@ function render(){
     el.onclick=()=>{
       const bd=map.getBounds&&map.getBounds();
       if(bd&&bd.contains&&!bd.contains([d.lng,d.lat])) map.setCenter([d.lng,d.lat]);
-      infoWindow.setContent(popupHtml(d));
-      infoWindow.open(map, [d.lng, d.lat]);
+      openDrawer(d);
     };
     list.appendChild(el);
   });
